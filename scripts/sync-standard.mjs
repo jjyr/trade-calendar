@@ -379,7 +379,7 @@ async function fetchOfficialFomcEvents() {
         priority: 'high',
         summary: hasSep
           ? '利率决议与季度经济预测（SEP/点阵图）同步公布，决议前 30 分钟流动性明显变薄。'
-          : '美联储公布基准利率决议与货币政策声明，鲍威尔半小时后召开新闻发布会。',
+          : '美联储公布基准利率决议与货币政策声明，美联储主席半小时后召开新闻发布会。',
         usNote: '美股：纳斯达克与罗素 2000 对利率措辞高度敏感，避免决议前追高。',
         cryptoNote: '加密：BTC/ETH 合约建议提前降至 3x 以下，防范发布会双向插针。',
         checklist: {
@@ -397,11 +397,22 @@ async function fetchOfficialFomcEvents() {
   return events;
 }
 
+function calcHistoricalAvgBtcMove(historySeries, seriesKey) {
+  const records = historySeries?.[seriesKey]?.records || [];
+  const nums = records
+    .map((r) => parseFloat(String(r.btc || '').replace('%', '')))
+    .filter((n) => !Number.isNaN(n))
+    .map((n) => Math.abs(n));
+  if (nums.length === 0) return '—';
+  const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+  return `±${avg.toFixed(1)}%`;
+}
+
 /**
  * Group & normalize ForexFactory USD high-impact events so simultaneous sub-events
  * (e.g. 4 CPI prints or 4 FOMC sub-items) become ONE clean trader catalyst per day.
  */
-async function fetchForexFactoryEvents() {
+async function fetchForexFactoryEvents(historySeries) {
   const url = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
   const res = await fetch(url, { headers: { 'User-Agent': 'MacroPulse/1.0' } });
   if (!res.ok) throw new Error(`FF fetch failed: ${res.status}`);
@@ -484,7 +495,11 @@ async function fetchForexFactoryEvents() {
       const metrics = [];
       if (rateItem.previous) metrics.push({ label: '前值利率', value: rateItem.previous, tone: 'neutral' });
       if (rateItem.forecast) metrics.push({ label: '市场预期', value: rateItem.forecast, tone: 'primary' });
-      metrics.push({ label: 'BTC 隐含波动', value: '±3.8%', tone: 'error' });
+      metrics.push({
+        label: '历史BTC均幅',
+        value: calcHistoricalAvgBtcMove(historySeries, 'fomc'),
+        tone: 'error',
+      });
 
       normalized.push({
         id: `fomc-${date}`,
@@ -499,7 +514,7 @@ async function fetchForexFactoryEvents() {
         priority: 'high',
         summary: `市场聚焦联邦基金利率（前值 ${rateItem.previous || '—'}，预期 ${rateItem.forecast || '—'}），决议前 30 分钟流动性明显变薄。`,
         usNote: '美股：纳斯达克与罗素 2000 对点阵图及发布会措辞高度敏感，避免追高。',
-        cryptoNote: '加密：BTC/ETH 合约建议提前降至 3x 以下，防范鲍威尔发言双向插针。',
+        cryptoNote: '加密：BTC/ETH 合约建议提前降至 3x 以下，防范发布会双向插针。',
         checklist: {
           risk: '风控要点：ET 13:30 后盘口深度下降，建议提前将合约杠杆降至 3x 以下并暂停窄幅网格。',
           insight: '观察重点：对比点阵图路径与市场定价差，留意新闻发布会前后的反转脉冲。',
@@ -516,7 +531,11 @@ async function fetchForexFactoryEvents() {
       const metrics = [];
       if (ref.previous) metrics.push({ label: '前值 CPI', value: ref.previous, tone: 'neutral' });
       if (ref.forecast) metrics.push({ label: '市场预期', value: ref.forecast, tone: 'primary' });
-      metrics.push({ label: 'BTC 隐含波动', value: '±3.2%', tone: 'error' });
+      metrics.push({
+        label: '历史BTC均幅',
+        value: calcHistoricalAvgBtcMove(historySeries, 'cpi'),
+        tone: 'error',
+      });
 
       normalized.push({
         id: `cpi-${date}`,
@@ -546,7 +565,11 @@ async function fetchForexFactoryEvents() {
       const metrics = [];
       if (nfpItem.previous) metrics.push({ label: '前值非农', value: nfpItem.previous, tone: 'neutral' });
       if (nfpItem.forecast) metrics.push({ label: '市场预期', value: nfpItem.forecast, tone: 'primary' });
-      metrics.push({ label: 'BTC 隐含波动', value: '±2.8%', tone: 'error' });
+      metrics.push({
+        label: '历史BTC均幅',
+        value: calcHistoricalAvgBtcMove(historySeries, 'nfp'),
+        tone: 'error',
+      });
 
       normalized.push({
         id: `nfp-${date}`,
@@ -611,6 +634,37 @@ async function fetchForexFactoryEvents() {
   }
 
   return normalized;
+}
+
+/**
+ * Fetch official Federal Funds Target Range upper limit from FRED public CSV
+ * to label an FOMC decision accurately ("加25bp" / "降25bp" / "维持 X.XX%").
+ */
+async function fetchFredFomcDecision(dateKey) {
+  try {
+    const startKey = shiftDays(dateKey, -7);
+    const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=${startKey}`;
+    const res = await fetch(url, { headers: { 'User-Agent': 'MacroPulse/1.0' } });
+    if (!res.ok) return null;
+    const csv = await res.text();
+    const map = new Map();
+    for (const line of csv.trim().split('\n').slice(1)) {
+      const [d, v] = line.split(',');
+      if (v && v !== '.') map.set(d, Number(v));
+    }
+    const prevKey = shiftDays(dateKey, -1);
+    const nextKey = shiftDays(dateKey, 1);
+    const before = map.get(prevKey) ?? map.get(dateKey);
+    const after = map.get(nextKey) ?? map.get(dateKey);
+    if (before == null || after == null) return null;
+    const diffBp = Math.round((after - before) * 100);
+    if (diffBp > 0) return { label: `加${diffBp}bp`, changed: true };
+    if (diffBp < 0) return { label: `降${Math.abs(diffBp)}bp`, changed: true };
+    return { label: `维持 ${after.toFixed(2)}%`, changed: false };
+  } catch (err) {
+    console.warn('[sync-standard] FRED rate fetch skipped:', err.message);
+    return null;
+  }
 }
 
 /**
@@ -771,7 +825,7 @@ async function main() {
     console.log(`[sync-standard] Skipping ForexFactory (synced within 6h at ${state.lastFFSyncAt}).`);
   } else {
     try {
-      const ffEvents = await fetchForexFactoryEvents();
+      const ffEvents = await fetchForexFactoryEvents(standardData.historySeries);
       mergedEvents = mergeEventsById(mergedEvents, ffEvents);
       state.lastFFSyncAt = new Date().toISOString();
       console.log(`[sync-standard] Merged ${ffEvents.length} grouped USD catalysts from ForexFactory.`);
@@ -796,11 +850,22 @@ async function main() {
         if (series && !series.records.some((r) => r.date === shortDate)) {
           const spxStr = yesterdayVol.spxPct || '—';
           const btcStr = yesterdayVol.btcPct || '—';
-          const positive = !(spxStr.startsWith('-') || btcStr.startsWith('-'));
+          const positive = spxStr !== '—' ? !spxStr.startsWith('-') : !btcStr.startsWith('-');
+          let outcome = '实盘回填';
+          let type = positive ? 'primary' : 'secondary';
+
+          if (ev.historySeries === 'fomc') {
+            const fredDecision = await fetchFredFomcDecision(yesterdayKey);
+            if (fredDecision) {
+              outcome = fredDecision.label;
+              type = fredDecision.changed ? 'primary' : 'secondary';
+            }
+          }
+
           series.records.unshift({
             date: shortDate,
-            outcome: '实盘回填',
-            type: positive ? 'primary' : 'secondary',
+            outcome,
+            type,
             spx: spxStr,
             btc: btcStr,
             positive,

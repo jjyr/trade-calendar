@@ -2,81 +2,6 @@
   "updatedAt": "2026-12-09",
   "events": [
     {
-      "id": "agent-2026-12-18-budget",
-      "date": "2026-12-18",
-      "isoTime": "2026-12-18T22:00:00Z",
-      "category": "politics",
-      "shortTag": "预算截止",
-      "mobileTag": "预算",
-      "title": "美国国会政府预算截止日",
-      "timeDisplay": "2026/12/18 · 全天政策博弈",
-      "countdownHint": "全天博弈 · 关注美债与美元",
-      "priority": "high",
-      "summary": "若临时拨款法案谈判僵持，政府停摆风险将推升避险情绪。",
-      "usNote": "美股：国防、医疗与基建板块受财政拨款消息影响较大。",
-      "cryptoNote": "加密：美元指数走弱预期下，BTC 易出现短线情绪脉冲。",
-      "checklist": {
-        "risk": "风控要点：临近周末收盘若尚未表决通过，警惕周一美股期货跳空风险。",
-        "insight": "观察重点：跟踪 10 年期美债收益率与美元指数 DXY 同步反应。"
-      },
-      "metrics": [
-        { "label": "关注焦点", "value": "临时拨款", "tone": "neutral" },
-        { "label": "风险窗口", "value": "48小时", "tone": "primary" },
-        { "label": "跳空风险", "value": "中高", "tone": "error" }
-      ],
-      "source": "agent",
-      "sourceUrl": "https://www.congress.gov/"
-    },
-    {
-      "id": "agent-2026-12-30-crypto-hearing",
-      "date": "2026-12-30",
-      "isoTime": "2026-12-30T15:00:00Z",
-      "category": "politics",
-      "shortTag": "加密听证",
-      "mobileTag": "听证",
-      "title": "美国加密监管框架年底听证汇总",
-      "timeDisplay": "2026/12/30 · ET 10:00 (北京 23:00)",
-      "countdownHint": "ET 10:00 · 稳定币监管",
-      "summary": "参议院银行委员会发布数字资产与稳定币监管年底备忘。",
-      "usNote": "美股：留意 Coinbase、微策略等相关概念股盘中异动。",
-      "cryptoNote": "加密：稳定币合规措辞若偏紧，山寨币板块易出现回调。",
-      "source": "agent",
-      "sourceUrl": "https://www.banking.senate.gov/"
-    },
-    {
-      "id": "agent-2027-01-20-tariff-window",
-      "date": "2027-01-20",
-      "isoTime": "2027-01-20T15:00:00Z",
-      "category": "politics",
-      "shortTag": "施政窗口",
-      "mobileTag": "政治",
-      "title": "美国新财年施政与关税议程窗口",
-      "timeDisplay": "2027/01/20 · 华盛顿政策窗口",
-      "countdownHint": "关税与财政政策表态",
-      "priority": "high",
-      "summary": "新一轮贸易关税与财政政策表态密集落地期。",
-      "usNote": "美股：跨国科技、半导体与新能源板块受关税消息影响显著。",
-      "cryptoNote": "加密：宏观避险情绪升温时，留意 BTC 与黄金相关性变化。",
-      "source": "agent",
-      "sourceUrl": "https://www.whitehouse.gov/"
-    },
-    {
-      "id": "agent-2027-03-04-sotu",
-      "date": "2027-03-04",
-      "isoTime": "2027-03-05T02:00:00Z",
-      "category": "politics",
-      "shortTag": "国情咨文",
-      "mobileTag": "政治",
-      "title": "美国国情咨文与财政预算展望",
-      "timeDisplay": "2027/03/04 · ET 21:00 (北京次日 10:00)",
-      "countdownHint": "产业政策与税收表态",
-      "summary": "聚焦 AI 监管、能源补贴、关税与财政赤字路线图。",
-      "usNote": "美股：能源、军工、半导体与医药板块易受演讲措辞驱动。",
-      "cryptoNote": "加密：关注是否提及数字资产储备或稳定币立法进展。",
-      "source": "agent",
-      "sourceUrl": "https://www.whitehouse.gov/"
-    },
-    {
       "id": "agent-2027-09-30-fy2028-budget",
       "date": "2027-09-30",
       "isoTime": "2027-09-30T22:00:00Z",
@@ -84,13 +9,13 @@
       "shortTag": "财年预算",
       "mobileTag": "预算",
       "title": "美国联邦 FY2028 财年预算截止日",
-      "timeDisplay": "2027/09/30 · 全天政策博弈",
+      "timeDisplay": "2027/09/30 · 法定财年截止日",
       "countdownHint": "政府停摆风险窗口",
       "priority": "high",
-      "summary": "联邦财年切换节点，两党拨款博弈易引发短线避险波动。",
+      "summary": "美国联邦政府法定财年切换节点（每年 9 月 30 日），两党拨款博弈易引发短线避险波动。",
       "usNote": "美股：关注军工、医疗与美债收益率短线异动。",
       "cryptoNote": "加密：若停摆预期升温，留意 BTC 避险与流动性双重拉扯。",
-      "source": "agent",
+      "source": "official",
       "sourceUrl": "https://www.congress.gov/"
     }
   ]

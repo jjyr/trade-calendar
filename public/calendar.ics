@@ -3,7 +3,8 @@ VERSION:2.0
 PRODID:-//MacroPulse//Trade Calendar//ZH
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:MacroPulse 交易日历
+NAME:Stock
+X-WR-CALNAME:Stock
 X-WR-CALDESC:美股、中概与加密货币宏观风险与重点财报日历（自动更新）
 X-WR-TIMEZONE:Asia/Shanghai
 REFRESH-INTERVAL;VALUE=DURATION:PT6H

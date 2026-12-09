@@ -8,7 +8,6 @@ interface CalendarGridProps {
   selectedDate: string;
   activeFilter: FilterCategory;
   eventsByDate: Record<string, CalendarEvent[]>;
-  remindedDates: Set<string>;
   onSelectDate: (dateKey: string) => void;
   onPrevMonth: () => void;
   onNextMonth: () => void;
@@ -24,7 +23,6 @@ export function CalendarGrid({
   selectedDate,
   activeFilter,
   eventsByDate,
-  remindedDates,
   onSelectDate,
   onPrevMonth,
   onNextMonth,
@@ -72,7 +70,7 @@ export function CalendarGrid({
             role="status"
             className="inline-flex items-center justify-center px-gutter-sm lg:px-gutter-md py-0.5 rounded-full bg-surface-container text-on-surface-variant"
           >
-            <span className="font-mono text-mono-sm tabular-nums">{visibleEventCount} 项提醒</span>
+            <span className="font-mono text-mono-sm tabular-nums">{visibleEventCount} 项事件</span>
           </span>
         </div>
 
@@ -126,7 +124,6 @@ export function CalendarGrid({
           const extraCount = matchingEvents.length - 1;
           const isToday = key === todayKey;
           const isSelected = key === selectedDate;
-          const isReminded = remindedDates.has(key);
           const meta = primaryEvent ? CATEGORY_META[primaryEvent.category] : null;
 
           const surfaceClass = meta
@@ -156,15 +153,6 @@ export function CalendarGrid({
                 </span>
 
                 <div className="hidden sm:flex items-center gap-1">
-                  {isReminded && (
-                    <span
-                      className="material-symbols-outlined text-[13px] opacity-80"
-                      title="已开启盘前提醒"
-                      aria-hidden="true"
-                    >
-                      notifications_active
-                    </span>
-                  )}
                   {isToday ? (
                     <span className="font-body text-label-sm px-1.5 py-0.5 rounded bg-primary text-on-primary leading-none">
                       今日

@@ -38,12 +38,11 @@ const SOURCE_LABELS: Record<EventSource, string> = {
 interface EventInspectorProps {
   selectedDate: string;
   events: CalendarEvent[];
-  isReminded: boolean;
   leadTimeLabel: string;
   leadTimeMinutes: number;
   historyData: HistorySeriesData;
   dailySnapshot: DailySnapshotData;
-  onToggleRemind: (dateKey: string) => void;
+  onCycleLeadTime: () => void;
   onOpenModal: (event: CalendarEvent) => void;
   onJumpDate: (dateKey: string) => void;
 }
@@ -51,12 +50,11 @@ interface EventInspectorProps {
 export function EventInspector({
   selectedDate,
   events,
-  isReminded,
   leadTimeLabel,
   leadTimeMinutes,
   historyData,
   dailySnapshot,
-  onToggleRemind,
+  onCycleLeadTime,
   onOpenModal,
   onJumpDate,
 }: EventInspectorProps) {
@@ -74,7 +72,6 @@ export function EventInspector({
     <aside aria-label="选中日期交易注意事项" className="flex flex-col gap-gutter-md">
       {/* Main Selected Day Risk Brief Card */}
       <article className="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
-        {/* Multi-event switcher if day has >1 events */}
         {events.length > 1 && (
           <div className="flex flex-wrap items-center gap-gutter-xs pb-gutter-sm border-b border-outline-variant/60">
             {events.map((ev, idx) => {
@@ -119,8 +116,8 @@ export function EventInspector({
                 </span>
               )}
 
-              {event?.source && (
-                event.sourceUrl ? (
+              {event?.source &&
+                (event.sourceUrl ? (
                   <a
                     href={event.sourceUrl}
                     target="_blank"
@@ -136,8 +133,7 @@ export function EventInspector({
                   <span className="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm">
                     {SOURCE_LABELS[event.source]}
                   </span>
-                )
-              )}
+                ))}
             </div>
 
             <span className={`font-body text-label-lg ${meta ? meta.riskColor : 'text-on-surface-variant'}`}>
@@ -194,42 +190,34 @@ export function EventInspector({
           )}
         </div>
 
-        {/* Footer Actions */}
-        <footer className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
-          <div className="flex items-center gap-gutter-sm">
-            <button
-              type="button"
-              onClick={() => onToggleRemind(selectedDate)}
-              className={`flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change ${
-                isReminded
-                  ? 'bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high'
-                  : 'bg-primary text-on-primary hover:bg-primary/90'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                {isReminded ? 'notifications_off' : 'notifications_active'}
-              </span>
-              <span className="font-body text-label-lg">
-                {isReminded ? `已开启${leadTimeLabel}提醒` : `开启${leadTimeLabel}提醒`}
-              </span>
-            </button>
+        {/* Footer Actions — real .ics system calendar export with configurable alarm */}
+        {event && (
+          <footer className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div className="flex items-center gap-gutter-sm">
+              <button
+                type="button"
+                onClick={onCycleLeadTime}
+                title="切换日历闹钟提前时间"
+                className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change shrink-0"
+              >
+                <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
+                  schedule
+                </span>
+                <span className="font-body text-label-lg">{leadTimeLabel}</span>
+              </button>
 
-            {event && (
               <button
                 type="button"
                 onClick={() => downloadEventICS(event, leadTimeMinutes)}
-                title="添加到系统日历 (.ics)"
-                aria-label="导出此事件为 ICS 日历文件"
-                className="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change"
+                className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change"
               >
-                <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   event_available
                 </span>
+                <span className="font-body text-label-lg">加入系统日历 (.ics)</span>
               </button>
-            )}
-          </div>
+            </div>
 
-          {event && (
             <button
               type="button"
               onClick={() => onOpenModal(event)}
@@ -240,8 +228,8 @@ export function EventInspector({
               </span>
               <span className="font-body text-label-lg">查看历史 24h 波动与风控详情</span>
             </button>
-          )}
-        </footer>
+          </footer>
+        )}
       </article>
 
       {/* Compact Historical Reference Card */}

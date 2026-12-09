@@ -33,21 +33,7 @@ const CATEGORY_RANK: Record<EventCategory, number> = {
   holiday: 3,
 };
 
-const REMINDERS_STORAGE_KEY = 'macropulse-reminders-v1';
 const LEAD_TIME_STORAGE_KEY = 'macropulse-lead-time-idx';
-
-function loadInitialReminders(): Set<string> {
-  try {
-    const saved = localStorage.getItem(REMINDERS_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) return new Set<string>(parsed);
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return new Set<string>(['2026-12-09']);
-}
 
 function loadInitialLeadIdx(): number {
   try {
@@ -65,7 +51,6 @@ export function App() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const todayKey = useMemo(() => getTodayKey(new Date(nowMs)), [nowMs]);
 
-  // Merge standard + agent events, deduplicating by id and prioritizing standard official feeds
   const allEvents = useMemo(() => {
     const byId = new Map<string, CalendarEvent>();
     for (const ev of standardDataset.events) {
@@ -114,7 +99,6 @@ export function App() {
   const [currentMonth, setCurrentMonth] = useState(initialMonth);
   const [selectedDate, setSelectedDate] = useState(initialDate);
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
-  const [remindedDates, setRemindedDates] = useState<Set<string>>(loadInitialReminders);
   const [leadIdx, setLeadIdx] = useState<number>(loadInitialLeadIdx);
   const [modalEvent, setModalEvent] = useState<CalendarEvent | null>(null);
   const [isDark, setIsDark] = useState<boolean>(() =>
@@ -170,26 +154,6 @@ export function App() {
     }
   };
 
-  const handleToggleRemind = (dateKey: string) => {
-    setRemindedDates((prev) => {
-      const next = new Set(prev);
-      if (next.has(dateKey)) {
-        next.delete(dateKey);
-      } else {
-        next.add(dateKey);
-        if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
-          Notification.requestPermission().catch(() => {});
-        }
-      }
-      try {
-        localStorage.setItem(REMINDERS_STORAGE_KEY, JSON.stringify(Array.from(next)));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  };
-
   const handleCycleLeadTime = () => {
     setLeadIdx((prev) => {
       const next = (prev + 1) % LEAD_TIMES.length;
@@ -242,7 +206,6 @@ export function App() {
               selectedDate={selectedDate}
               activeFilter={activeFilter}
               eventsByDate={eventsByDate}
-              remindedDates={remindedDates}
               onSelectDate={setSelectedDate}
               onPrevMonth={handlePrevMonth}
               onNextMonth={handleNextMonth}
@@ -253,12 +216,11 @@ export function App() {
             <EventInspector
               selectedDate={selectedDate}
               events={selectedDayEvents}
-              isReminded={remindedDates.has(selectedDate)}
               leadTimeLabel={currentLeadTime.label}
               leadTimeMinutes={currentLeadTime.minutes}
               historyData={activeHistoryData}
               dailySnapshot={dailySnapshot}
-              onToggleRemind={handleToggleRemind}
+              onCycleLeadTime={handleCycleLeadTime}
               onOpenModal={setModalEvent}
               onJumpDate={handleJumpDate}
             />
@@ -277,14 +239,12 @@ export function App() {
         <EventDetailModal
           event={modalEvent}
           nowMs={nowMs}
-          isReminded={remindedDates.has(modalEvent.date)}
           leadTimeLabel={currentLeadTime.label}
           leadTimeMinutes={currentLeadTime.minutes}
           historyData={
             modalEvent.historySeries ? standardDataset.historySeries[modalEvent.historySeries] : undefined
           }
           onCycleLeadTime={handleCycleLeadTime}
-          onToggleRemind={handleToggleRemind}
           onClose={() => setModalEvent(null)}
         />
       )}

@@ -5,24 +5,20 @@ import { CATEGORY_META, downloadEventICS, formatCountdown } from '../utils/calen
 interface EventDetailModalProps {
   event: CalendarEvent;
   nowMs: number;
-  isReminded: boolean;
   leadTimeLabel: string;
   leadTimeMinutes: number;
   historyData?: HistorySeriesData;
   onCycleLeadTime: () => void;
-  onToggleRemind: (dateKey: string) => void;
   onClose: () => void;
 }
 
 export function EventDetailModal({
   event,
   nowMs,
-  isReminded,
   leadTimeLabel,
   leadTimeMinutes,
   historyData,
   onCycleLeadTime,
-  onToggleRemind,
   onClose,
 }: EventDetailModalProps) {
   const [histFilter, setHistFilter] = useState<'all' | 'primary'>('all');
@@ -192,9 +188,7 @@ export function EventDetailModal({
             <span className="material-symbols-outlined text-[18px] text-error shrink-0 mt-0.5" aria-hidden="true">
               warning
             </span>
-            <p className="font-body text-body-sm text-on-surface">
-              {event.checklist?.risk || event.summary}
-            </p>
+            <p className="font-body text-body-sm text-on-surface">{event.checklist?.risk || event.summary}</p>
           </div>
           <div className="flex items-start gap-gutter-sm">
             <span className="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">
@@ -206,7 +200,7 @@ export function EventDetailModal({
           </div>
         </section>
 
-        {/* Modal Footer */}
+        {/* Modal Footer — real .ics export with configurable system calendar alarm */}
         <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
           <button
             type="button"
@@ -221,29 +215,13 @@ export function EventDetailModal({
 
           <button
             type="button"
-            onClick={() => onToggleRemind(event.date)}
-            className={`flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change ${
-              isReminded
-                ? 'bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high'
-                : 'bg-primary text-on-primary hover:bg-primary/90'
-            }`}
+            onClick={() => downloadEventICS(event, leadTimeMinutes)}
+            className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              {isReminded ? 'check_circle' : 'notifications_active'}
-            </span>
-            <span className="font-body text-label-lg">{isReminded ? '已开启提醒' : '开启盘前提醒'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => downloadEventICS(event, leadTimeMinutes)}
-            title="导出 .ics 日历"
-            aria-label="导出 ICS 日历文件"
-            className="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change shrink-0"
-          >
-            <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
               event_available
             </span>
+            <span className="font-body text-label-lg">加入系统日历 (.ics)</span>
           </button>
         </footer>
       </div>

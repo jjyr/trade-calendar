@@ -157,11 +157,11 @@ function getOfficialUSMarketHolidays() {
       category: 'holiday',
       shortTag: '元旦休市',
       mobileTag: '元旦',
-      title: '元旦 · 美股全天休市',
-      timeDisplay: '2027/01/01 · NYSE / NASDAQ 休市',
+      title: '元旦 · 全球主要股市休市',
+      timeDisplay: '2027/01/01 · 美股 / A股 / 港股休市',
       countdownHint: '新年首日休市',
-      summary: '新年首个法定节假日，美股休市一天。',
-      usNote: '美股：全天休市，次日恢复正常开盘。',
+      summary: '新年法定节假日，美股、A 股与港股全天休市。',
+      usNote: '股市：全天休市，次个交易日恢复开盘。',
       cryptoNote: '加密：关注跨年资金费率变化与机构调仓动向。',
       source: 'official',
       sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
@@ -326,6 +326,83 @@ function getOfficialUSMarketHolidays() {
       source: 'official',
       sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
     },
+  ];
+}
+
+/**
+ * China statutory market holidays for 2027 (A-share / Stock Connect; verified via Chinese lunar calendar).
+ */
+function getOfficialChinaMarketHolidays() {
+  const cnyDays = ['2027-02-08', '2027-02-09', '2027-02-10', '2027-02-11', '2027-02-12'];
+  const laborDays = ['2027-05-03', '2027-05-04', '2027-05-05'];
+  const nationalDays = ['2027-10-01', '2027-10-04', '2027-10-05', '2027-10-06', '2027-10-07'];
+
+  const makeCnHoliday = (date, shortTag, mobileTag, title, summary) => ({
+    id: `cn-holiday-${date}`,
+    date,
+    isoTime: `${date}T01:30:00Z`,
+    category: 'holiday',
+    shortTag,
+    mobileTag,
+    title,
+    timeDisplay: `${date.replace(/-/g, '/')} · A股休市 / 港股通暂停`,
+    countdownHint: 'A股休市 · 留意中概与港股',
+    summary,
+    usNote: '港美股：美股正常交易，但南向/北向资金暂停，中概股成交可能偏淡。',
+    cryptoNote: '加密：亚盘部分时段流动性偏低，留意节假日期间波动。',
+    source: 'official',
+    sourceUrl: 'https://www.gov.cn/',
+  });
+
+  return [
+    ...cnyDays.map((d) =>
+      makeCnHoliday(
+        d,
+        '春节休市',
+        '春节',
+        '春节假期 · A股休市',
+        '2027 年农历春节（正月初一 2/7）法定长假期间，A 股及陆港通暂停交易。'
+      )
+    ),
+    makeCnHoliday(
+      '2027-04-05',
+      '清明休市',
+      '清明',
+      '清明节 · A股/港股休市',
+      '清明节法定假日，A 股与港股同步休市。'
+    ),
+    ...laborDays.map((d) =>
+      makeCnHoliday(
+        d,
+        '五一休市',
+        '五一',
+        '劳动节假期 · A股休市',
+        '五一劳动节法定假期，A 股休市，美股正常开盘。'
+      )
+    ),
+    makeCnHoliday(
+      '2027-06-09',
+      '端午休市',
+      '端午',
+      '端午节 · A股/港股休市',
+      '2027 年端午节（农历五月初五），A 股与港股休市；同日夜间美股正常交易并迎来 FOMC 议息。'
+    ),
+    makeCnHoliday(
+      '2027-09-15',
+      '中秋休市',
+      '中秋',
+      '中秋节 · A股休市',
+      '2027 年中秋节（农历八月十五），A 股休市；同日夜间美股正常交易并迎来 FOMC 议息。'
+    ),
+    ...nationalDays.map((d) =>
+      makeCnHoliday(
+        d,
+        '国庆休市',
+        '国庆',
+        '国庆黄金周 · A股休市',
+        '国庆节法定长假期间，A 股及南北向港股通暂停交易，关注假期港股与美股中概股表现。'
+      )
+    ),
   ];
 }
 
@@ -886,13 +963,21 @@ function resolveMarketSession(dateKey, dayEvents) {
       cryptoStatus: '24H 正常交易',
     };
   }
-  const holidayEvent = dayEvents.find((ev) => ev.category === 'holiday');
-  if (holidayEvent) {
-    const isHalfDay = holidayEvent.shortTag.includes('半日') || holidayEvent.title.includes('提前收盘');
+  const usHolidayEvent = dayEvents.find((ev) => ev.category === 'holiday' && ev.id.startsWith('nyse-'));
+  if (usHolidayEvent) {
+    const isHalfDay = usHolidayEvent.shortTag.includes('半日') || usHolidayEvent.title.includes('提前收盘');
     return {
       usMarketStatus: isHalfDay ? 'early-close' : 'closed',
       usMarketLabel: isHalfDay ? '美股提前收盘 (ET 13:00)' : '美股全天休市',
       cryptoStatus: '24H 交易 · 假期低流动',
+    };
+  }
+  const cnHolidayEvent = dayEvents.find((ev) => ev.category === 'holiday' && ev.id.startsWith('cn-holiday-'));
+  if (cnHolidayEvent) {
+    return {
+      usMarketStatus: 'open',
+      usMarketLabel: '美股正常 · A股休市',
+      cryptoStatus: '24H 正常交易',
     };
   }
   return {
@@ -964,7 +1049,10 @@ async function main() {
     events: [],
   });
 
-  let mergedEvents = mergeEventsById(standardData.events, getOfficialUSMarketHolidays());
+  let mergedEvents = mergeEventsById(standardData.events, [
+    ...getOfficialUSMarketHolidays(),
+    ...getOfficialChinaMarketHolidays(),
+  ]);
 
   // 1. Official FOMC schedule: only scrape once per month (or when forced)
   if (forceOfficial || state.lastFomcSyncMonth !== currentMonth) {

@@ -39,7 +39,7 @@ export const CATEGORY_META: Record<EventCategory, CategoryMeta> = {
     countdownColor: 'text-secondary',
   },
   holiday: {
-    label: '美股休市',
+    label: '节假休市',
     filterLabel: '节假休市',
     cellBg: 'bg-primary-container',
     cellText: 'text-on-primary-container',

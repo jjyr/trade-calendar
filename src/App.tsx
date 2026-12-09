@@ -9,18 +9,14 @@ import type {
   FilterCategory,
   StandardDataset,
 } from './types';
-import {
-  LEAD_TIMES,
-  downloadAllEventsICS,
-  getEventTimestamp,
-  getTodayKey,
-} from './utils/calendar';
+import { getEventTimestamp, getTodayKey } from './utils/calendar';
 import { Header } from './components/Header';
 import { CountdownStrip } from './components/CountdownStrip';
 import { FilterChips } from './components/FilterChips';
 import { CalendarGrid } from './components/CalendarGrid';
 import { EventInspector, type DailySnapshotData } from './components/EventInspector';
 import { EventDetailModal } from './components/EventDetailModal';
+import { SubscribeModal } from './components/SubscribeModal';
 
 const standardDataset = rawStandard as StandardDataset;
 const agentDataset = rawAgent as AgentDataset;
@@ -34,20 +30,6 @@ const CATEGORY_RANK: Record<EventCategory, number> = {
   holiday_us: 4,
   holiday_cn: 5,
 };
-
-const LEAD_TIME_STORAGE_KEY = 'macropulse-lead-time-idx';
-
-function loadInitialLeadIdx(): number {
-  try {
-    const saved = Number(localStorage.getItem(LEAD_TIME_STORAGE_KEY));
-    if (Number.isInteger(saved) && saved >= 0 && saved < LEAD_TIMES.length) {
-      return saved;
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return 0;
-}
 
 export function App() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
@@ -101,8 +83,8 @@ export function App() {
   const [currentMonth, setCurrentMonth] = useState(initialMonth);
   const [selectedDate, setSelectedDate] = useState(initialDate);
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
-  const [leadIdx, setLeadIdx] = useState<number>(loadInitialLeadIdx);
   const [modalEvent, setModalEvent] = useState<CalendarEvent | null>(null);
+  const [subscribeOpen, setSubscribeOpen] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
   );
@@ -156,21 +138,8 @@ export function App() {
     }
   };
 
-  const handleCycleLeadTime = () => {
-    setLeadIdx((prev) => {
-      const next = (prev + 1) % LEAD_TIMES.length;
-      try {
-        localStorage.setItem(LEAD_TIME_STORAGE_KEY, String(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  };
-
   const selectedDayEvents = eventsByDate[selectedDate] || [];
   const primarySelectedEvent = selectedDayEvents[0];
-  const currentLeadTime = LEAD_TIMES[leadIdx];
   const activeHistorySeries = primarySelectedEvent?.historySeries || 'fomc';
   const activeHistoryData = standardDataset.historySeries[activeHistorySeries];
 
@@ -184,7 +153,7 @@ export function App() {
           onJumpToday={handleJumpToday}
           isDark={isDark}
           onToggleTheme={handleToggleTheme}
-          onExportAll={() => downloadAllEventsICS(allEvents, currentLeadTime.minutes)}
+          onOpenSubscribe={() => setSubscribeOpen(true)}
         />
 
         <CountdownStrip
@@ -218,11 +187,9 @@ export function App() {
             <EventInspector
               selectedDate={selectedDate}
               events={selectedDayEvents}
-              leadTimeLabel={currentLeadTime.label}
-              leadTimeMinutes={currentLeadTime.minutes}
               historyData={activeHistoryData}
               dailySnapshot={dailySnapshot}
-              onCycleLeadTime={handleCycleLeadTime}
+              onOpenSubscribe={() => setSubscribeOpen(true)}
               onOpenModal={setModalEvent}
               onJumpDate={handleJumpDate}
             />
@@ -241,15 +208,15 @@ export function App() {
         <EventDetailModal
           event={modalEvent}
           nowMs={nowMs}
-          leadTimeLabel={currentLeadTime.label}
-          leadTimeMinutes={currentLeadTime.minutes}
           historyData={
             modalEvent.historySeries ? standardDataset.historySeries[modalEvent.historySeries] : undefined
           }
-          onCycleLeadTime={handleCycleLeadTime}
+          onOpenSubscribe={() => setSubscribeOpen(true)}
           onClose={() => setModalEvent(null)}
         />
       )}
+
+      {subscribeOpen && <SubscribeModal onClose={() => setSubscribeOpen(false)} />}
     </div>
   );
 }

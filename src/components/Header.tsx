@@ -9,7 +9,7 @@ interface HeaderProps {
   onJumpToday: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
-  onExportAll: () => void;
+  onOpenSubscribe: () => void;
 }
 
 export function Header({
@@ -19,7 +19,7 @@ export function Header({
   onJumpToday,
   isDark,
   onToggleTheme,
-  onExportAll,
+  onOpenSubscribe,
 }: HeaderProps) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-gutter-sm lg:gap-gutter-md pt-gutter-xs lg:pt-0 lg:pb-gutter-md lg:border-b lg:border-outline-variant">
@@ -68,14 +68,14 @@ export function Header({
 
         <button
           type="button"
-          onClick={onExportAll}
-          title="导出全部事件到日历 (.ics)"
-          aria-label="导出全部事件到日历"
-          className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change shrink-0"
+          onClick={onOpenSubscribe}
+          title="订阅自动更新日历 (Webcal)"
+          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change shrink-0"
         >
-          <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
-            download
+          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            event_repeat
           </span>
+          <span className="font-body text-label-lg">订阅日历</span>
         </button>
 
         <button

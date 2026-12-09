@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/generate-ics.mjs && tsc -b && vite build",
     "preview": "vite preview",
-    "sync:standard": "node scripts/sync-standard.mjs",
-    "sync:official": "node scripts/sync-standard.mjs --force-official",
+    "sync:standard": "node scripts/sync-standard.mjs && node scripts/generate-ics.mjs",
+    "sync:official": "node scripts/sync-standard.mjs --force-official && node scripts/generate-ics.mjs",
     "sync:daily": "bash scripts/daily-sync.sh"
   },
   "dependencies": {

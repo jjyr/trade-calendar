@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { CalendarEvent, EventSource, HistorySeriesData } from '../types';
-import { CATEGORY_META, downloadEventICS, formatShortDate } from '../utils/calendar';
+import { CATEGORY_META, formatShortDate } from '../utils/calendar';
 
 export interface DailyDaySnapshot {
   date: string;
@@ -39,11 +39,9 @@ const SOURCE_LABELS: Record<EventSource, string> = {
 interface EventInspectorProps {
   selectedDate: string;
   events: CalendarEvent[];
-  leadTimeLabel: string;
-  leadTimeMinutes: number;
   historyData: HistorySeriesData;
   dailySnapshot: DailySnapshotData;
-  onCycleLeadTime: () => void;
+  onOpenSubscribe: () => void;
   onOpenModal: (event: CalendarEvent) => void;
   onJumpDate: (dateKey: string) => void;
 }
@@ -51,11 +49,9 @@ interface EventInspectorProps {
 export function EventInspector({
   selectedDate,
   events,
-  leadTimeLabel,
-  leadTimeMinutes,
   historyData,
   dailySnapshot,
-  onCycleLeadTime,
+  onOpenSubscribe,
   onOpenModal,
   onJumpDate,
 }: EventInspectorProps) {
@@ -191,33 +187,19 @@ export function EventInspector({
           )}
         </div>
 
-        {/* Footer Actions — real .ics system calendar export with configurable alarm */}
+        {/* Footer Actions — auto-updating calendar subscription */}
         {event && (
           <footer className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
-            <div className="flex items-center gap-gutter-sm">
-              <button
-                type="button"
-                onClick={onCycleLeadTime}
-                title="切换日历闹钟提前时间"
-                className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change shrink-0"
-              >
-                <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
-                  schedule
-                </span>
-                <span className="font-body text-label-lg">{leadTimeLabel}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => downloadEventICS(event, leadTimeMinutes)}
-                className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change"
-              >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  event_available
-                </span>
-                <span className="font-body text-label-lg">加入系统日历 (.ics)</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onOpenSubscribe}
+              className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                event_repeat
+              </span>
+              <span className="font-body text-label-lg">订阅自动更新日历</span>
+            </button>
 
             <button
               type="button"

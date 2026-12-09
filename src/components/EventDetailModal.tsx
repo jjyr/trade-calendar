@@ -1,24 +1,20 @@
 import { useEffect, useState } from 'react';
 import type { CalendarEvent, HistorySeriesData } from '../types';
-import { CATEGORY_META, downloadEventICS, formatCountdown } from '../utils/calendar';
+import { CATEGORY_META, formatCountdown } from '../utils/calendar';
 
 interface EventDetailModalProps {
   event: CalendarEvent;
   nowMs: number;
-  leadTimeLabel: string;
-  leadTimeMinutes: number;
   historyData?: HistorySeriesData;
-  onCycleLeadTime: () => void;
+  onOpenSubscribe: () => void;
   onClose: () => void;
 }
 
 export function EventDetailModal({
   event,
   nowMs,
-  leadTimeLabel,
-  leadTimeMinutes,
   historyData,
-  onCycleLeadTime,
+  onOpenSubscribe,
   onClose,
 }: EventDetailModalProps) {
   const [histFilter, setHistFilter] = useState<'all' | 'primary'>('all');
@@ -200,28 +196,20 @@ export function EventDetailModal({
           </div>
         </section>
 
-        {/* Modal Footer — real .ics export with configurable system calendar alarm */}
+        {/* Modal Footer — auto-updating calendar subscription */}
         <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
           <button
             type="button"
-            onClick={onCycleLeadTime}
-            className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change shrink-0"
-          >
-            <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
-              schedule
-            </span>
-            <span className="font-body text-label-lg">{leadTimeLabel}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => downloadEventICS(event, leadTimeMinutes)}
-            className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change"
+            onClick={() => {
+              onClose();
+              onOpenSubscribe();
+            }}
+            className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-state-change ease-state-change"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              event_available
+              event_repeat
             </span>
-            <span className="font-body text-label-lg">加入系统日历 (.ics)</span>
+            <span className="font-body text-label-lg">订阅自动更新日历（含盘前 1 小时提醒）</span>
           </button>
         </footer>
       </div>

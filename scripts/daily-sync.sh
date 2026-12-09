@@ -42,9 +42,9 @@ npm run sync:standard >>"$LOG_FILE" 2>&1
 CURRENT_STEP="build"
 npm run build >>"$LOG_FILE" 2>&1
 
-if ! git diff --quiet src/data/; then
+if ! git diff --quiet src/data/ public/calendar.ics; then
   CURRENT_STEP="git commit & push"
-  git add src/data/
+  git add src/data/ public/calendar.ics
   git commit -m "chore(data): daily sync ${TODAY}" >>"$LOG_FILE" 2>&1
   git push origin main >>"$LOG_FILE" 2>&1
 fi

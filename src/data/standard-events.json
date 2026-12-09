@@ -108,24 +108,80 @@
     {
       "id": "fomc-2026-12-09",
       "date": "2026-12-09",
-      "isoTime": "2026-12-09T19:00:00Z",
+      "isoTime": "2026-12-09T19:00:00.000Z",
       "category": "fed",
       "shortTag": "FOMC 点阵图",
       "mobileTag": "议息",
-      "title": "美联储 12月 FOMC 利率决议与点阵图",
+      "title": "美联储 FOMC 利率决议与点阵图",
       "timeDisplay": "2026/12/09 · ET 14:00 (北京次日 03:00)",
-      "countdownHint": "ET 14:00 · 点阵图与降杠杆",
+      "countdownHint": "ET 14:00 · 建议提前降杠杆",
       "priority": "high",
-      "summary": "利率决议与季度经济预测（SEP/点阵图）同步公布，决议前 30 分钟流动性明显变薄。",
-      "usNote": "美股：纳斯达克与罗素 2000 对利率措辞高度敏感，避免决议前追高。",
-      "cryptoNote": "加密：BTC/ETH 合约建议提前降至 3x 以下，防范发布会双向插针。",
+      "summary": "市场聚焦联邦基金利率（前值 4.00%，预期 4.25%），决议前 30 分钟流动性明显变薄。",
+      "usNote": "美股：纳斯达克与罗素 2000 对点阵图及发布会措辞高度敏感，避免追高。",
+      "cryptoNote": "加密：BTC/ETH 合约建议提前降至 3x 以下，防范鲍威尔发言双向插针。",
       "checklist": {
-        "risk": "风控要点：ET 13:30 后盘口深度下降，建议提前降低杠杆并暂停窄幅网格。",
-        "insight": "观察重点：对比点阵图利率中位数与市场预期差，谨防冲高回落。"
+        "risk": "风控要点：ET 13:30 后盘口深度下降，建议提前将合约杠杆降至 3x 以下并暂停窄幅网格。",
+        "insight": "观察重点：对比点阵图路径与市场定价差，留意新闻发布会前后的反转脉冲。"
       },
       "historySeries": "fomc",
-      "source": "official",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      "source": "forexfactory",
+      "sourceUrl": "https://www.forexfactory.com/calendar",
+      "metrics": [
+        {
+          "label": "前值利率",
+          "value": "4.00%",
+          "tone": "neutral"
+        },
+        {
+          "label": "市场预期",
+          "value": "4.25%",
+          "tone": "primary"
+        },
+        {
+          "label": "BTC 隐含波动",
+          "value": "±3.8%",
+          "tone": "error"
+        }
+      ]
+    },
+    {
+      "id": "cpi-2026-12-10",
+      "date": "2026-12-10",
+      "isoTime": "2026-12-10T13:30:00.000Z",
+      "category": "macro",
+      "shortTag": "12月 CPI",
+      "mobileTag": "CPI",
+      "title": "美国 CPI 通胀数据公布",
+      "timeDisplay": "2026/12/10 · ET 08:30 (北京 21:30)",
+      "countdownHint": "ET 08:30 · 谨防盘前插针",
+      "priority": "high",
+      "summary": "核心 CPI 与整体 CPI 同步公布（Core CPI y/y 前值 2.6%，预期 2.9%），直接定价利率预期。",
+      "usNote": "美股：若核心 CPI 高于预期，长端美债收益率上行，成长股易承压。",
+      "cryptoNote": "加密：公布前 1 小时建议撤离窄幅网格与高倍多空单。",
+      "checklist": {
+        "risk": "风控要点：ET 08:30 公布瞬间点差扩大，避免挂市价止损单被扫损。",
+        "insight": "观察重点：重点看核心服务项与核心 CPI 环比，而非仅看 headline 同比。"
+      },
+      "metrics": [
+        {
+          "label": "前值 CPI",
+          "value": "2.6%",
+          "tone": "neutral"
+        },
+        {
+          "label": "市场预期",
+          "value": "2.9%",
+          "tone": "primary"
+        },
+        {
+          "label": "BTC 隐含波动",
+          "value": "±3.2%",
+          "tone": "error"
+        }
+      ],
+      "historySeries": "cpi",
+      "source": "forexfactory",
+      "sourceUrl": "https://www.forexfactory.com/calendar"
     },
     {
       "id": "nyse-2026-12-24",

@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* MacroPulse Light — Botanical Mint Studio */
+    --color-primary: 0 82 48; /* #005230 */
+    --color-on-primary: 255 255 255; /* #FFFFFF */
+    --color-primary-container: 193 255 213; /* #C1FFD5 */
+    --color-on-primary-container: 0 33 16; /* #002110 */
+    --color-secondary: 155 69 0; /* #9B4500 */
+    --color-on-secondary: 255 255 255; /* #FFFFFF */
+    --color-secondary-container: 255 219 202; /* #FFDBCA */
+    --color-on-secondary-container: 51 18 0; /* #331200 */
+    --color-tertiary: 120 46 53; /* #782E35 */
+    --color-on-tertiary: 255 255 255; /* #FFFFFF */
+    --color-tertiary-container: 255 218 218; /* #FFDADA */
+    --color-on-tertiary-container: 63 3 13; /* #3F030D */
+    --color-error: 186 26 26; /* #BA1A1A */
+    --color-on-error: 255 255 255; /* #FFFFFF */
+    --color-error-container: 255 218 214; /* #FFDAD6 */
+    --color-on-error-container: 65 0 2; /* #410002 */
+    --color-background: 245 250 247; /* #F5FAF7 */
+    --color-on-background: 23 29 27; /* #171D1B */
+    --color-surface: 245 250 247; /* #F5FAF7 */
+    --color-surface-dim: 214 219 216; /* #D6DBD8 */
+    --color-surface-bright: 245 250 247; /* #F5FAF7 */
+    --color-surface-container-lowest: 255 255 255; /* #FFFFFF */
+    --color-surface-container-low: 240 245 242; /* #F0F5F2 */
+    --color-surface-container: 234 239 236; /* #EAEFEC */
+    --color-surface-container-high: 228 233 230; /* #E4E9E6 */
+    --color-surface-container-highest: 222 228 225; /* #DEE4E1 */
+    --color-on-surface: 23 29 27; /* #171D1B */
+    --color-surface-variant: 219 229 219; /* #DBE5DB */
+    --color-on-surface-variant: 63 73 65; /* #3F4941 */
+    --color-outline: 111 122 113; /* #6F7A71 */
+    --color-outline-variant: 191 201 191; /* #BFC9BF */
+    --color-inverse-surface: 44 50 48; /* #2C3230 */
+    --color-inverse-on-surface: 237 242 239; /* #EDF2EF */
+    --color-inverse-primary: 134 216 165; /* #86D8A5 */
+  }
+
+  .dark {
+    /* MacroPulse Dark — Botanical Mint Night */
+    --color-primary: 134 216 165; /* #86D8A5 */
+    --color-on-primary: 0 57 31; /* #00391F */
+    --color-primary-container: 20 108 67; /* #146C43 */
+    --color-on-primary-container: 152 234 183; /* #98EAB7 */
+    --color-secondary: 255 182 142; /* #FFB68E */
+    --color-on-secondary: 83 34 0; /* #532200 */
+    --color-secondary-container: 118 51 0; /* #763300 */
+    --color-on-secondary-container: 255 219 202; /* #FFDBCA */
+    --color-tertiary: 255 179 181; /* #FFB3B5 */
+    --color-on-tertiary: 91 24 32; /* #5B1820 */
+    --color-tertiary-container: 120 46 53; /* #782E35 */
+    --color-on-tertiary-container: 255 218 218; /* #FFDADA */
+    --color-error: 255 180 171; /* #FFB4AB */
+    --color-on-error: 105 0 5; /* #690005 */
+    --color-error-container: 147 0 10; /* #93000A */
+    --color-on-error-container: 255 218 214; /* #FFDAD6 */
+    --color-background: 15 20 19; /* #0F1413 */
+    --color-on-background: 222 228 225; /* #DEE4E1 */
+    --color-surface: 15 20 19; /* #0F1413 */
+    --color-surface-dim: 15 20 19; /* #0F1413 */
+    --color-surface-bright: 53 58 57; /* #353A39 */
+    --color-surface-container-lowest: 10 15 14; /* #0A0F0E */
+    --color-surface-container-low: 23 29 27; /* #171D1B */
+    --color-surface-container: 27 33 31; /* #1B211F */
+    --color-surface-container-high: 38 43 41; /* #262B29 */
+    --color-surface-container-highest: 48 54 52; /* #303634 */
+    --color-on-surface: 222 228 225; /* #DEE4E1 */
+    --color-surface-variant: 63 73 65; /* #3F4941 */
+    --color-on-surface-variant: 191 201 191; /* #BFC9BF */
+    --color-outline: 137 147 138; /* #89938A */
+    --color-outline-variant: 63 73 65; /* #3F4941 */
+    --color-inverse-surface: 222 228 225; /* #DEE4E1 */
+    --color-inverse-on-surface: 44 50 48; /* #2C3230 */
+    --color-inverse-primary: 20 108 67; /* #146C43 */
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-surface-enter {
+  animation: modalEnter 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}

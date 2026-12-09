@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-09T12:29:57.085Z",
+  "timezone": "Asia/Shanghai",
+  "today": {
+    "date": "2026-12-09",
+    "label": "当日",
+    "weekday": "周三",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
+    "cryptoStatus": "24H 正常交易",
+    "eventCount": 0,
+    "events": []
+  },
+  "yesterday": {
+    "date": "2026-12-08",
+    "label": "前一日",
+    "weekday": "周二",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
+    "cryptoStatus": "24H 正常交易",
+    "eventCount": 0,
+    "events": []
+  }
+}

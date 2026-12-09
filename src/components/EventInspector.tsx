@@ -1,4 +1,5 @@
-import type { CalendarEvent, HistorySeriesData } from '../types';
+import { useEffect, useState } from 'react';
+import type { CalendarEvent, EventSource, HistorySeriesData } from '../types';
 import { CATEGORY_META, downloadEventICS, formatShortDate } from '../utils/calendar';
 
 export interface DailyDaySnapshot {
@@ -8,6 +9,8 @@ export interface DailyDaySnapshot {
   usMarketStatus: string;
   usMarketLabel: string;
   cryptoStatus: string;
+  spxChange?: string | null;
+  btcChange?: string | null;
   eventCount: number;
   events: Array<{
     id: string;
@@ -26,9 +29,15 @@ export interface DailySnapshotData {
   yesterday: DailyDaySnapshot;
 }
 
+const SOURCE_LABELS: Record<EventSource, string> = {
+  official: '官方日程',
+  forexfactory: 'ForexFactory',
+  agent: 'Agent 发现',
+};
+
 interface EventInspectorProps {
   selectedDate: string;
-  event?: CalendarEvent;
+  events: CalendarEvent[];
   isReminded: boolean;
   leadTimeLabel: string;
   leadTimeMinutes: number;
@@ -41,7 +50,7 @@ interface EventInspectorProps {
 
 export function EventInspector({
   selectedDate,
-  event,
+  events,
   isReminded,
   leadTimeLabel,
   leadTimeMinutes,
@@ -51,6 +60,13 @@ export function EventInspector({
   onOpenModal,
   onJumpDate,
 }: EventInspectorProps) {
+  const [activeEventIdx, setActiveEventIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveEventIdx(0);
+  }, [selectedDate]);
+
+  const event = events[activeEventIdx] || events[0];
   const dateLabel = formatShortDate(selectedDate);
   const meta = event ? CATEGORY_META[event.category] : null;
 
@@ -58,21 +74,71 @@ export function EventInspector({
     <aside aria-label="选中日期交易注意事项" className="flex flex-col gap-gutter-md">
       {/* Main Selected Day Risk Brief Card */}
       <article className="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        {/* Multi-event switcher if day has >1 events */}
+        {events.length > 1 && (
+          <div className="flex flex-wrap items-center gap-gutter-xs pb-gutter-sm border-b border-outline-variant/60">
+            {events.map((ev, idx) => {
+              const evMeta = CATEGORY_META[ev.category];
+              const isActive = idx === activeEventIdx;
+              return (
+                <button
+                  key={ev.id}
+                  type="button"
+                  onClick={() => setActiveEventIdx(idx)}
+                  className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full transition-colors duration-state-change ease-state-change ${
+                    isActive
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-on-primary' : evMeta.dotBg}`}
+                    aria-hidden="true"
+                  />
+                  <span className="font-body text-label-sm">{ev.shortTag}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <header className="flex flex-col gap-gutter-xs">
           <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
-            {meta ? (
-              <span
-                className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full ${meta.badgeBg} ${meta.badgeText}`}
-              >
-                <span className={`w-2 h-2 rounded-full shrink-0 ${meta.dotBg}`} aria-hidden="true" />
-                <span className="font-body text-label-lg">{meta.label}</span>
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant">
-                <span className="w-2 h-2 rounded-full shrink-0 bg-outline" aria-hidden="true" />
-                <span className="font-body text-label-lg">常规交易日</span>
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-gutter-xs">
+              {meta ? (
+                <span
+                  className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full ${meta.badgeBg} ${meta.badgeText}`}
+                >
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${meta.dotBg}`} aria-hidden="true" />
+                  <span className="font-body text-label-lg">{meta.label}</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant">
+                  <span className="w-2 h-2 rounded-full shrink-0 bg-outline" aria-hidden="true" />
+                  <span className="font-body text-label-lg">常规交易日</span>
+                </span>
+              )}
+
+              {event?.source && (
+                event.sourceUrl ? (
+                  <a
+                    href={event.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-0.5 px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+                  >
+                    <span className="font-body text-label-sm">{SOURCE_LABELS[event.source]}</span>
+                    <span className="material-symbols-outlined text-[12px]" aria-hidden="true">
+                      open_in_new
+                    </span>
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm">
+                    {SOURCE_LABELS[event.source]}
+                  </span>
+                )
+              )}
+            </div>
 
             <span className={`font-body text-label-lg ${meta ? meta.riskColor : 'text-on-surface-variant'}`}>
               {meta ? meta.riskText : '风险等级：常规波动'}
@@ -200,11 +266,11 @@ export function EventInspector({
         </div>
       </article>
 
-      {/* Daily Automated Snapshot (Today & Yesterday) */}
+      {/* Daily Snapshot (Today & Yesterday + Real Volatility) */}
       <article className="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between gap-gutter-sm">
-          <h4 className="font-headline text-title-sm text-on-surface">工作日自动快照</h4>
-          <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">当日 / 前一日</span>
+          <h4 className="font-headline text-title-sm text-on-surface">当日 / 前一日快照</h4>
+          <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">实盘回填</span>
         </div>
         <div className="grid grid-cols-2 gap-gutter-sm">
           {[dailySnapshot.today, dailySnapshot.yesterday].map((item) => (
@@ -223,9 +289,15 @@ export function EventInspector({
               <span className="font-body text-body-sm text-on-surface font-semibold truncate">
                 {item.usMarketLabel}
               </span>
-              <span className="font-body text-label-sm text-on-surface-variant truncate">
-                {item.eventCount > 0 ? `${item.eventCount} 项重点事件` : '常规交易日'}
-              </span>
+              {item.spxChange || item.btcChange ? (
+                <span className="font-mono text-label-sm text-on-surface-variant tabular-nums truncate">
+                  SPX {item.spxChange || '—'} · BTC {item.btcChange || '—'}
+                </span>
+              ) : (
+                <span className="font-body text-label-sm text-on-surface-variant truncate">
+                  {item.eventCount > 0 ? `${item.eventCount} 项重点事件` : '常规交易日'}
+                </span>
+              )}
             </button>
           ))}
         </div>

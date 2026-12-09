@@ -1,0 +1,885 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const dataDir = path.join(rootDir, 'src', 'data');
+
+const standardEventsPath = path.join(dataDir, 'standard-events.json');
+const agentEventsPath = path.join(dataDir, 'agent-events.json');
+const snapshotPath = path.join(dataDir, 'daily-snapshot.json');
+const statePath = path.join(dataDir, 'sync-state.json');
+
+const MIN_DATE = '2026-12-01';
+const WEEKDAYS_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+const MONTH_MAP = {
+  January: 1,
+  February: 2,
+  March: 3,
+  April: 4,
+  May: 5,
+  June: 6,
+  July: 7,
+  August: 8,
+  September: 9,
+  October: 10,
+  November: 11,
+  December: 12,
+};
+
+function pad2(n) {
+  return n < 10 ? `0${n}` : String(n);
+}
+
+function readJson(filePath, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(filePath, obj) {
+  fs.writeFileSync(filePath, `${JSON.stringify(obj, null, 2)}\n`, 'utf8');
+}
+
+function formatDateInTZ(date, timeZone = 'Asia/Shanghai') {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day}`;
+}
+
+function shiftDays(dateKey, deltaDays) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+}
+
+function getWeekdayLabel(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return WEEKDAYS_ZH[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+}
+
+function isWeekend(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const day = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return day === 0 || day === 6;
+}
+
+function formatDualTime(isoString, dateKey) {
+  try {
+    const dt = new Date(isoString);
+    const etParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(dt);
+    const bjParts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Shanghai',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(dt);
+
+    const et = Object.fromEntries(etParts.map((p) => [p.type, p.value]));
+    const bj = Object.fromEntries(bjParts.map((p) => [p.type, p.value]));
+    const bjDate = `${bj.year}-${bj.month}-${bj.day}`;
+    const nextDayPrefix = bjDate > dateKey ? '北京次日 ' : '北京 ';
+    return `${dateKey.replace(/-/g, '/')} · ET ${et.hour}:${et.minute} (${nextDayPrefix}${bj.hour}:${bj.minute})`;
+  } catch {
+    return `${dateKey.replace(/-/g, '/')} · ET 08:30`;
+  }
+}
+
+/**
+ * Deterministic NYSE/NASDAQ US market holidays & early closes (2026-12 through 2027-12).
+ */
+function getOfficialUSMarketHolidays() {
+  return [
+    {
+      id: 'nyse-2026-12-24',
+      date: '2026-12-24',
+      isoTime: '2026-12-24T18:00:00Z',
+      category: 'holiday',
+      shortTag: '平安夜半日',
+      mobileTag: '半日',
+      title: '平安夜 · 美股提前收盘',
+      timeDisplay: '2026/12/24 · ET 13:00 提前休市',
+      countdownHint: 'ET 13:00 提前收盘',
+      summary: '美股交易时间缩短至半天，机构交易员陆续进入圣诞假期。',
+      usNote: '美股：ET 13:00 收盘，尾盘流动性骤降，慎用市价单。',
+      cryptoNote: '加密：欧美做市商挂单减少，警惕大额市价砸盘。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2026-12-25',
+      date: '2026-12-25',
+      isoTime: '2026-12-25T14:30:00Z',
+      category: 'holiday',
+      shortTag: '圣诞节休市',
+      mobileTag: '圣诞',
+      title: '圣诞节 · 美股全天休市',
+      timeDisplay: '2026/12/25 · NYSE / NASDAQ 休市',
+      countdownHint: '欧美主流市场休市',
+      summary: '欧美主流金融市场全面休市，传统机构资金暂停流入。',
+      usNote: '美股：全天休市，ETF 申赎暂停。',
+      cryptoNote: '加密：无 ETF 资金托底，假期波动容易被少数大单放大。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-01-01',
+      date: '2027-01-01',
+      isoTime: '2027-01-01T14:30:00Z',
+      category: 'holiday',
+      shortTag: '元旦休市',
+      mobileTag: '元旦',
+      title: '元旦 · 美股全天休市',
+      timeDisplay: '2027/01/01 · NYSE / NASDAQ 休市',
+      countdownHint: '新年首日休市',
+      summary: '新年首个法定节假日，美股休市一天。',
+      usNote: '美股：全天休市，次日恢复正常开盘。',
+      cryptoNote: '加密：关注跨年资金费率变化与机构调仓动向。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-01-18',
+      date: '2027-01-18',
+      isoTime: '2027-01-18T14:30:00Z',
+      category: 'holiday',
+      shortTag: '马丁路德金',
+      mobileTag: '休市',
+      title: '马丁·路德·金纪念日 · 美股休市',
+      timeDisplay: '2027/01/18 · NYSE / NASDAQ 休市',
+      countdownHint: '美股全天休市',
+      summary: '美国联邦法定假日，美股与美债现货市场全天休市。',
+      usNote: '美股：长周末休市，留意周二开盘补涨/补跌跳空。',
+      cryptoNote: '加密：现货 ETF 暂停申赎，流动性较平日偏低。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-02-15',
+      date: '2027-02-15',
+      isoTime: '2027-02-15T14:30:00Z',
+      category: 'holiday',
+      shortTag: '总统日休市',
+      mobileTag: '休市',
+      title: '总统日 · 美股全天休市',
+      timeDisplay: '2027/02/15 · NYSE / NASDAQ 休市',
+      countdownHint: '美股全天休市',
+      summary: '美国总统日法定休市，美股与美债暂停交易。',
+      usNote: '美股：休市一天，期指提前收盘。',
+      cryptoNote: '加密：美盘缺席期间谨防流动性不足引发的急跌急涨。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-03-26',
+      date: '2027-03-26',
+      isoTime: '2027-03-26T13:30:00Z',
+      category: 'holiday',
+      shortTag: '耶稣受难日',
+      mobileTag: '休市',
+      title: '耶稣受难日 · 美股全天休市',
+      timeDisplay: '2027/03/26 · NYSE / NASDAQ 休市',
+      countdownHint: '欧美复活节长周末',
+      summary: '欧美股市同步休市，跨市场流动性明显收缩。',
+      usNote: '美股：休市一天，注意周四收盘前降低隔夜敞口。',
+      cryptoNote: '加密：长周末期间成交偏淡，防范异常资金费率。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-05-31',
+      date: '2027-05-31',
+      isoTime: '2027-05-31T13:30:00Z',
+      category: 'holiday',
+      shortTag: '阵亡将士日',
+      mobileTag: '休市',
+      title: '阵亡将士纪念日 · 美股全天休市',
+      timeDisplay: '2027/05/31 · NYSE / NASDAQ 休市',
+      countdownHint: '美股全天休市',
+      summary: '美国传统夏季假期起点，美股全天休市。',
+      usNote: '美股：休市一天，周二恢复正常交易。',
+      cryptoNote: '加密：留意低流动性下的短线扫止损行情。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-06-18',
+      date: '2027-06-18',
+      isoTime: '2027-06-18T13:30:00Z',
+      category: 'holiday',
+      shortTag: '六月节休市',
+      mobileTag: '休市',
+      title: '六月节补休 · 美股全天休市',
+      timeDisplay: '2027/06/18 · NYSE / NASDAQ 休市',
+      countdownHint: '美股休市 · 三天长周末',
+      summary: '6 月 19 日为周六，美股提前至周五补休。',
+      usNote: '美股：全天休市，四巫日交割节奏受假日影响提前。',
+      cryptoNote: '加密：节假日美盘资金暂停流入，谨防窄幅震荡后突然变盘。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-07-05',
+      date: '2027-07-05',
+      isoTime: '2027-07-05T13:30:00Z',
+      category: 'holiday',
+      shortTag: '独立日休市',
+      mobileTag: '休市',
+      title: '美国独立日补休 · 美股全天休市',
+      timeDisplay: '2027/07/05 · NYSE / NASDAQ 休市',
+      countdownHint: '美股全天休市',
+      summary: '7 月 4 日为周日，美股周一补休一天。',
+      usNote: '美股：全天休市，周二恢复交易。',
+      cryptoNote: '加密：假期交易量偏淡，注意控制挂单滑点。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-09-06',
+      date: '2027-09-06',
+      isoTime: '2027-09-06T13:30:00Z',
+      category: 'holiday',
+      shortTag: '劳工节休市',
+      mobileTag: '休市',
+      title: '美国劳工节 · 美股全天休市',
+      timeDisplay: '2027/09/06 · NYSE / NASDAQ 休市',
+      countdownHint: '美股全天休市',
+      summary: '夏季假期结束，劳工节后机构资金逐步回归。',
+      usNote: '美股：全天休市，历史 9 月波动率往往高于夏季。',
+      cryptoNote: '加密：关注节后 ETF 资金流向是否重新放大。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-11-25',
+      date: '2027-11-25',
+      isoTime: '2027-11-25T14:30:00Z',
+      category: 'holiday',
+      shortTag: '感恩节休市',
+      mobileTag: '休市',
+      title: '感恩节 · 美股全天休市',
+      timeDisplay: '2027/11/25 · NYSE / NASDAQ 休市',
+      countdownHint: '美股全天休市',
+      summary: '美股休市且次日提前收盘，机构交易量显著回落。',
+      usNote: '美股：无常规盘中交易。',
+      cryptoNote: '加密：谨防节假日低流动性插针。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-11-26',
+      date: '2027-11-26',
+      isoTime: '2027-11-26T18:00:00Z',
+      category: 'holiday',
+      shortTag: '黑五半日',
+      mobileTag: '半日',
+      title: '感恩节次日 · 美股提前收盘',
+      timeDisplay: '2027/11/26 · ET 13:00 提前休市',
+      countdownHint: 'ET 13:00 提前收盘',
+      summary: '黑色星期五美股交易缩短至半天，尾盘流动性偏薄。',
+      usNote: '美股：ET 13:00 收盘，慎用市价单。',
+      cryptoNote: '加密：美盘成交清淡，留意大单异常波动。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+    {
+      id: 'nyse-2027-12-24',
+      date: '2027-12-24',
+      isoTime: '2027-12-24T14:30:00Z',
+      category: 'holiday',
+      shortTag: '圣诞节休市',
+      mobileTag: '圣诞',
+      title: '圣诞节补休 · 美股全天休市',
+      timeDisplay: '2027/12/24 · NYSE / NASDAQ 休市',
+      countdownHint: '圣诞长周末休市',
+      summary: '12 月 25 日为周六，美股提前至周五全天休市。',
+      usNote: '美股：全天休市，ETF 申赎暂停。',
+      cryptoNote: '加密：欧美机构缺席期间注意仓位防护。',
+      source: 'official',
+      sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
+    },
+  ];
+}
+
+/**
+ * Fetch official FOMC meeting dates from federalreserve.gov (run monthly to avoid redundant scraping).
+ */
+async function fetchOfficialFomcEvents() {
+  const url = 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm';
+  const res = await fetch(url, { headers: { 'User-Agent': 'MacroPulse/1.0' } });
+  if (!res.ok) throw new Error(`FOMC fetch failed: ${res.status}`);
+  const html = await res.text();
+
+  const events = [];
+  const yearBlocks = html.split(/<div class="panel panel-default">/);
+  for (const block of yearBlocks) {
+    const ym = block.match(/(\d{4}) FOMC Meetings/);
+    if (!ym) continue;
+    const year = Number(ym[1]);
+    if (year < 2026) continue;
+
+    const rows = [
+      ...block.matchAll(
+        /fomc-meeting__month[^>]*><strong>([^<]+)<\/strong>[\s\S]*?fomc-meeting__date[^>]*>([^<]+)</g
+      ),
+    ];
+
+    for (const row of rows) {
+      const monthRaw = row[1].trim();
+      const dateRaw = row[2].trim();
+      const hasSep = dateRaw.includes('*');
+
+      // Handle cross-month like "April/May" -> decision is on the 2nd month's date
+      const monthParts = monthRaw.split('/');
+      const decisionMonthName = monthParts[monthParts.length - 1].trim();
+      const monthNum = MONTH_MAP[decisionMonthName];
+      if (!monthNum) continue;
+
+      // Extract decision day (second number in "8-9*" or "31-1")
+      const dayMatches = dateRaw.match(/\d+/g);
+      if (!dayMatches || dayMatches.length === 0) continue;
+      const decisionDay = Number(dayMatches[dayMatches.length - 1]);
+
+      const dateKey = `${year}-${pad2(monthNum)}-${pad2(decisionDay)}`;
+      if (dateKey < MIN_DATE) continue;
+
+      // Estimate UTC time: ET 14:00 (UTC 18:00 in DST Mar-Oct, UTC 19:00 in EST Nov-Feb)
+      const isDst = monthNum >= 3 && monthNum <= 10;
+      const isoTime = `${dateKey}T${isDst ? '18' : '19'}:00:00Z`;
+
+      events.push({
+        id: `fomc-${dateKey}`,
+        date: dateKey,
+        isoTime,
+        category: 'fed',
+        shortTag: hasSep ? 'FOMC 点阵图' : 'FOMC 议息',
+        mobileTag: '议息',
+        title: hasSep
+          ? `美联储 ${monthNum}月 FOMC 利率决议与点阵图`
+          : `美联储 ${monthNum}月 FOMC 利率决议`,
+        timeDisplay: formatDualTime(isoTime, dateKey),
+        countdownHint: hasSep ? 'ET 14:00 · 点阵图与降杠杆' : 'ET 14:00 · 建议提前降杠杆',
+        priority: 'high',
+        summary: hasSep
+          ? '利率决议与季度经济预测（SEP/点阵图）同步公布，决议前 30 分钟流动性明显变薄。'
+          : '美联储公布基准利率决议与货币政策声明，鲍威尔半小时后召开新闻发布会。',
+        usNote: '美股：纳斯达克与罗素 2000 对利率措辞高度敏感，避免决议前追高。',
+        cryptoNote: '加密：BTC/ETH 合约建议提前降至 3x 以下，防范发布会双向插针。',
+        checklist: {
+          risk: '风控要点：ET 13:30 后盘口深度下降，建议提前降低杠杆并暂停窄幅网格。',
+          insight: hasSep
+            ? '观察重点：对比点阵图利率中位数与市场预期差，谨防冲高回落。'
+            : '观察重点：留意声明措辞对通胀粘性与就业降温的侧重变化。',
+        },
+        historySeries: 'fomc',
+        source: 'official',
+        sourceUrl: url,
+      });
+    }
+  }
+  return events;
+}
+
+/**
+ * Group & normalize ForexFactory USD high-impact events so simultaneous sub-events
+ * (e.g. 4 CPI prints or 4 FOMC sub-items) become ONE clean trader catalyst per day.
+ */
+async function fetchForexFactoryEvents() {
+  const url = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+  const res = await fetch(url, { headers: { 'User-Agent': 'MacroPulse/1.0' } });
+  if (!res.ok) throw new Error(`FF fetch failed: ${res.status}`);
+  const raw = await res.json();
+
+  const usdItems = raw.filter(
+    (item) => item.country === 'USD' && (item.impact === 'High' || item.impact === 'Holiday')
+  );
+
+  // Group by (date + catalystBucket)
+  const buckets = new Map();
+
+  for (const item of usdItems) {
+    const dt = new Date(item.date);
+    const etDate = formatDateInTZ(dt, 'America/New_York');
+    if (etDate < MIN_DATE) continue;
+
+    const titleLower = item.title.toLowerCase();
+    let bucketKey = `macro-${titleLower.replace(/[^a-z0-9]+/g, '-').slice(0, 24)}`;
+    let kind = 'other';
+
+    if (
+      titleLower.includes('federal funds rate') ||
+      titleLower.includes('fomc statement') ||
+      titleLower.includes('fomc press conference') ||
+      titleLower.includes('fomc economic projections')
+    ) {
+      bucketKey = 'fomc';
+      kind = 'fomc';
+    } else if (titleLower.includes('cpi')) {
+      bucketKey = 'cpi';
+      kind = 'cpi';
+    } else if (
+      titleLower.includes('non-farm employment') ||
+      titleLower.includes('unemployment rate') ||
+      titleLower.includes('average hourly earnings')
+    ) {
+      bucketKey = 'nfp';
+      kind = 'nfp';
+    } else if (titleLower.includes('core pce') || titleLower.includes('pce price')) {
+      bucketKey = 'pce';
+      kind = 'pce';
+    } else if (titleLower.includes('gdp')) {
+      bucketKey = 'gdp';
+      kind = 'gdp';
+    } else if (titleLower.includes('retail sales')) {
+      bucketKey = 'retail';
+      kind = 'retail';
+    } else if (titleLower.includes('ppi')) {
+      bucketKey = 'ppi';
+      kind = 'ppi';
+    } else if (titleLower.includes('unemployment claims')) {
+      bucketKey = 'claims';
+      kind = 'claims';
+    } else if (item.impact === 'Holiday') {
+      bucketKey = 'holiday';
+      kind = 'holiday';
+    }
+
+    const mapKey = `${etDate}::${bucketKey}`;
+    if (!buckets.has(mapKey)) {
+      buckets.set(mapKey, { date: etDate, kind, items: [] });
+    }
+    buckets.get(mapKey).items.push(item);
+  }
+
+  const normalized = [];
+
+  for (const group of buckets.values()) {
+    const { date, kind, items } = group;
+    const primaryItem =
+      items.find((i) => i.forecast || i.previous) || items[0];
+    const isoTime = new Date(primaryItem.date).toISOString();
+    const timeDisplay = formatDualTime(isoTime, date);
+    const monthNum = Number(date.split('-')[1]);
+
+    if (kind === 'fomc') {
+      const rateItem = items.find((i) => i.title.toLowerCase().includes('federal funds rate')) || primaryItem;
+      const hasSep = items.some((i) => i.title.toLowerCase().includes('projections'));
+      const metrics = [];
+      if (rateItem.previous) metrics.push({ label: '前值利率', value: rateItem.previous, tone: 'neutral' });
+      if (rateItem.forecast) metrics.push({ label: '市场预期', value: rateItem.forecast, tone: 'primary' });
+      metrics.push({ label: 'BTC 隐含波动', value: '±3.8%', tone: 'error' });
+
+      normalized.push({
+        id: `fomc-${date}`,
+        date,
+        isoTime,
+        category: 'fed',
+        shortTag: hasSep ? 'FOMC 点阵图' : 'FOMC 议息',
+        mobileTag: '议息',
+        title: hasSep ? `美联储 FOMC 利率决议与点阵图` : `美联储 FOMC 利率决议`,
+        timeDisplay,
+        countdownHint: 'ET 14:00 · 建议提前降杠杆',
+        priority: 'high',
+        summary: `市场聚焦联邦基金利率（前值 ${rateItem.previous || '—'}，预期 ${rateItem.forecast || '—'}），决议前 30 分钟流动性明显变薄。`,
+        usNote: '美股：纳斯达克与罗素 2000 对点阵图及发布会措辞高度敏感，避免追高。',
+        cryptoNote: '加密：BTC/ETH 合约建议提前降至 3x 以下，防范鲍威尔发言双向插针。',
+        checklist: {
+          risk: '风控要点：ET 13:30 后盘口深度下降，建议提前将合约杠杆降至 3x 以下并暂停窄幅网格。',
+          insight: '观察重点：对比点阵图路径与市场定价差，留意新闻发布会前后的反转脉冲。',
+        },
+        metrics,
+        historySeries: 'fomc',
+        source: 'forexfactory',
+        sourceUrl: 'https://www.forexfactory.com/calendar',
+      });
+    } else if (kind === 'cpi') {
+      const coreYoy = items.find((i) => i.title.toLowerCase().includes('core cpi y/y'));
+      const headlineYoy = items.find((i) => i.title.toLowerCase() === 'cpi y/y');
+      const ref = coreYoy || headlineYoy || primaryItem;
+      const metrics = [];
+      if (ref.previous) metrics.push({ label: '前值 CPI', value: ref.previous, tone: 'neutral' });
+      if (ref.forecast) metrics.push({ label: '市场预期', value: ref.forecast, tone: 'primary' });
+      metrics.push({ label: 'BTC 隐含波动', value: '±3.2%', tone: 'error' });
+
+      normalized.push({
+        id: `cpi-${date}`,
+        date,
+        isoTime,
+        category: 'macro',
+        shortTag: `${monthNum}月 CPI`,
+        mobileTag: 'CPI',
+        title: `美国 CPI 通胀数据公布`,
+        timeDisplay,
+        countdownHint: 'ET 08:30 · 谨防盘前插针',
+        priority: 'high',
+        summary: `核心 CPI 与整体 CPI 同步公布（${ref.title} 前值 ${ref.previous || '—'}，预期 ${ref.forecast || '—'}），直接定价利率预期。`,
+        usNote: '美股：若核心 CPI 高于预期，长端美债收益率上行，成长股易承压。',
+        cryptoNote: '加密：公布前 1 小时建议撤离窄幅网格与高倍多空单。',
+        checklist: {
+          risk: '风控要点：ET 08:30 公布瞬间点差扩大，避免挂市价止损单被扫损。',
+          insight: '观察重点：重点看核心服务项与核心 CPI 环比，而非仅看 headline 同比。',
+        },
+        metrics,
+        historySeries: 'cpi',
+        source: 'forexfactory',
+        sourceUrl: 'https://www.forexfactory.com/calendar',
+      });
+    } else if (kind === 'nfp') {
+      const nfpItem = items.find((i) => i.title.toLowerCase().includes('non-farm')) || primaryItem;
+      const metrics = [];
+      if (nfpItem.previous) metrics.push({ label: '前值非农', value: nfpItem.previous, tone: 'neutral' });
+      if (nfpItem.forecast) metrics.push({ label: '市场预期', value: nfpItem.forecast, tone: 'primary' });
+      metrics.push({ label: 'BTC 隐含波动', value: '±2.8%', tone: 'error' });
+
+      normalized.push({
+        id: `nfp-${date}`,
+        date,
+        isoTime,
+        category: 'macro',
+        shortTag: '非农就业',
+        mobileTag: '非农',
+        title: '美国非农就业与失业率报告',
+        timeDisplay,
+        countdownHint: 'ET 08:30 · 就业报告',
+        priority: 'high',
+        summary: `非农就业人数（前值 ${nfpItem.previous || '—'}，预期 ${nfpItem.forecast || '—'}）与失业率公布，牵动美联储政策路径。`,
+        usNote: '美股：关注标普 500 期货盘前瞬间定价与薪资增速分项。',
+        cryptoNote: '加密：BTC 常在数据公布后 15 分钟内出现假突破，等待结构企稳。',
+        metrics,
+        historySeries: 'nfp',
+        source: 'forexfactory',
+        sourceUrl: 'https://www.forexfactory.com/calendar',
+      });
+    } else if (kind === 'holiday') {
+      // Handled authoritatively by NYSE official holiday table
+      continue;
+    } else {
+      const labelMap = {
+        pce: { shortTag: '核心 PCE', mobileTag: 'PCE', title: '美国核心 PCE 物价指数' },
+        gdp: { shortTag: '美国 GDP', mobileTag: 'GDP', title: '美国季度 GDP 数据' },
+        retail: { shortTag: '零售销售', mobileTag: '零售', title: '美国零售销售月率' },
+        ppi: { shortTag: '美国 PPI', mobileTag: 'PPI', title: '美国生产者物价指数 PPI' },
+        claims: { shortTag: '初请失业', mobileTag: '初请', title: '美国当周初请失业金人数' },
+        other: {
+          shortTag: primaryItem.title.slice(0, 10),
+          mobileTag: '宏观',
+          title: `美国 ${primaryItem.title}`,
+        },
+      };
+      const meta = labelMap[kind] || labelMap.other;
+      const metrics = [];
+      if (primaryItem.previous) metrics.push({ label: '前值', value: primaryItem.previous, tone: 'neutral' });
+      if (primaryItem.forecast) metrics.push({ label: '市场预期', value: primaryItem.forecast, tone: 'primary' });
+      if (metrics.length > 0) metrics.push({ label: '影响级别', value: '高权重', tone: 'error' });
+
+      normalized.push({
+        id: `ff-${date}-${kind}`,
+        date,
+        isoTime,
+        category: 'macro',
+        shortTag: meta.shortTag,
+        mobileTag: meta.mobileTag,
+        title: meta.title,
+        timeDisplay,
+        countdownHint: '高权重宏观数据公布',
+        priority: kind === 'pce' || kind === 'gdp' ? 'high' : 'normal',
+        summary: `${primaryItem.title}（前值 ${primaryItem.previous || '—'}，预期 ${primaryItem.forecast || '—'}），高影响美元宏观指标。`,
+        usNote: '美股：数据公布瞬间股指期货与美债收益率易快速重定价。',
+        cryptoNote: '加密：留意数据公布前后 15 分钟的流动性波动。',
+        metrics: metrics.length > 0 ? metrics : undefined,
+        source: 'forexfactory',
+        sourceUrl: 'https://www.forexfactory.com/calendar',
+      });
+    }
+  }
+
+  return normalized;
+}
+
+/**
+ * Fetch real daily return (%) for BTC (Binance Vision) and SPX (Yahoo Finance) for a given dateKey.
+ */
+async function fetchDailyVolatility(dateKey) {
+  let btcPct = null;
+  let spxPct = null;
+
+  try {
+    const startMs = Date.parse(`${dateKey}T00:00:00Z`);
+    const endMs = startMs + 24 * 3600 * 1000;
+    const btcUrl = `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${startMs}&endTime=${endMs}&limit=1`;
+    const res = await fetch(btcUrl);
+    if (res.ok) {
+      const klines = await res.json();
+      if (Array.isArray(klines) && klines.length > 0) {
+        const open = Number(klines[0][1]);
+        const close = Number(klines[0][4]);
+        if (open > 0) {
+          const pct = ((close - open) / open) * 100;
+          btcPct = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[sync-standard] BTC kline fetch skipped:', err.message);
+  }
+
+  try {
+    const yfUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=10d';
+    const res = await fetch(yfUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (res.ok) {
+      const json = await res.json();
+      const result = json?.chart?.result?.[0];
+      const timestamps = result?.timestamp || [];
+      const closes = result?.indicators?.quote?.[0]?.close || [];
+      for (let i = 1; i < timestamps.length; i++) {
+        const dKey = formatDateInTZ(new Date(timestamps[i] * 1000), 'America/New_York');
+        if (dKey === dateKey && closes[i] != null && closes[i - 1] != null) {
+          const pct = ((closes[i] - closes[i - 1]) / closes[i - 1]) * 100;
+          spxPct = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+          break;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[sync-standard] Yahoo SPX fetch skipped:', err.message);
+  }
+
+  return { spxPct, btcPct };
+}
+
+function resolveMarketSession(dateKey, dayEvents) {
+  if (isWeekend(dateKey)) {
+    return {
+      usMarketStatus: 'weekend',
+      usMarketLabel: '周末休市',
+      cryptoStatus: '24H 正常交易',
+    };
+  }
+  const holidayEvent = dayEvents.find((ev) => ev.category === 'holiday');
+  if (holidayEvent) {
+    const isHalfDay = holidayEvent.shortTag.includes('半日') || holidayEvent.title.includes('提前收盘');
+    return {
+      usMarketStatus: isHalfDay ? 'early-close' : 'closed',
+      usMarketLabel: isHalfDay ? '美股提前收盘 (ET 13:00)' : '美股全天休市',
+      cryptoStatus: '24H 交易 · 假期低流动',
+    };
+  }
+  return {
+    usMarketStatus: 'open',
+    usMarketLabel: '美股正常开盘',
+    cryptoStatus: '24H 正常交易',
+  };
+}
+
+function mergeEventsById(existing, incoming) {
+  const map = new Map();
+  for (const ev of existing) {
+    if (ev.date >= MIN_DATE) map.set(ev.id, ev);
+  }
+  for (const ev of incoming) {
+    if (ev.date < MIN_DATE) continue;
+    const prev = map.get(ev.id);
+    // Preserve rich fields like metrics if incoming omits them
+    map.set(ev.id, prev ? { ...prev, ...ev, metrics: ev.metrics || prev.metrics } : ev);
+  }
+  return Array.from(map.values()).sort((a, b) =>
+    a.date === b.date ? a.id.localeCompare(b.id) : a.date.localeCompare(b.date)
+  );
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const forceOfficial = args.includes('--force-official');
+  const forceFF = args.includes('--force-ff');
+  const dateArg = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
+
+  const todayKey = dateArg || formatDateInTZ(new Date(), 'Asia/Shanghai');
+  const yesterdayKey = shiftDays(todayKey, -1);
+  const currentMonth = todayKey.slice(0, 7);
+
+  const state = readJson(statePath, {
+    lastStandardSyncDate: null,
+    lastFomcSyncMonth: null,
+    lastFFSyncAt: null,
+    backfilledDates: [],
+  });
+
+  const standardData = readJson(standardEventsPath, {
+    version: '2026.12',
+    updatedAt: todayKey,
+    historySeries: {
+      fomc: {
+        title: '历史议息日 24h 波动',
+        compactTitle: '近期 FOMC 24h 历史波动',
+        filterLabel: '仅看降息',
+        records: [
+          { date: '26/11/05', outcome: '降25bp', type: 'primary', spx: '+1.4%', btc: '+4.8%', positive: true },
+          { date: '26/09/17', outcome: '降25bp', type: 'primary', spx: '+0.9%', btc: '+3.6%', positive: true },
+          { date: '26/07/30', outcome: '维持', type: 'secondary', spx: '-0.6%', btc: '-2.9%', positive: false },
+          { date: '26/06/18', outcome: '维持', type: 'secondary', spx: '-0.3%', btc: '-1.5%', positive: false },
+        ],
+      },
+      cpi: {
+        title: '历史 CPI 公布日 24h 波动',
+        compactTitle: '近期 CPI 24h 历史波动',
+        filterLabel: '低于预期',
+        records: [
+          { date: '26/11/12', outcome: '符合预期', type: 'primary', spx: '+0.5%', btc: '+2.1%', positive: true },
+          { date: '26/10/14', outcome: '低于预期', type: 'primary', spx: '+1.1%', btc: '+3.9%', positive: true },
+          { date: '26/09/11', outcome: '高于预期', type: 'secondary', spx: '-1.2%', btc: '-4.2%', positive: false },
+        ],
+      },
+      nfp: {
+        title: '历史非农日 24h 波动',
+        compactTitle: '近期非农 24h 历史波动',
+        filterLabel: '温和降温',
+        records: [
+          { date: '26/12/04', outcome: '温和降温', type: 'primary', spx: '+0.8%', btc: '+2.7%', positive: true },
+          { date: '26/11/06', outcome: '强于预期', type: 'secondary', spx: '-0.5%', btc: '-2.3%', positive: false },
+          { date: '26/10/02', outcome: '温和降温', type: 'primary', spx: '+1.0%', btc: '+3.2%', positive: true },
+        ],
+      },
+    },
+    events: [],
+  });
+
+  let mergedEvents = mergeEventsById(standardData.events, getOfficialUSMarketHolidays());
+
+  // 1. Official FOMC schedule: only scrape once per month (or when forced)
+  if (forceOfficial || state.lastFomcSyncMonth !== currentMonth) {
+    try {
+      const fomcEvents = await fetchOfficialFomcEvents();
+      mergedEvents = mergeEventsById(mergedEvents, fomcEvents);
+      state.lastFomcSyncMonth = currentMonth;
+      console.log(`[sync-standard] Synced ${fomcEvents.length} official FOMC dates from federalreserve.gov.`);
+    } catch (err) {
+      console.warn('[sync-standard] Official FOMC sync failed (keeping cached):', err.message);
+    }
+  } else {
+    console.log(`[sync-standard] Skipping FOMC scrape (already synced in ${currentMonth}).`);
+  }
+
+  // 2. ForexFactory this-week high-impact USD events (6h cooldown to avoid 429 & duplicate scans)
+  const sixHoursMs = 6 * 60 * 60 * 1000;
+  const ffCooldownActive =
+    !forceFF && state.lastFFSyncAt && Date.now() - Date.parse(state.lastFFSyncAt) < sixHoursMs;
+  if (ffCooldownActive) {
+    console.log(`[sync-standard] Skipping ForexFactory (synced within 6h at ${state.lastFFSyncAt}).`);
+  } else {
+    try {
+      const ffEvents = await fetchForexFactoryEvents();
+      mergedEvents = mergeEventsById(mergedEvents, ffEvents);
+      state.lastFFSyncAt = new Date().toISOString();
+      console.log(`[sync-standard] Merged ${ffEvents.length} grouped USD catalysts from ForexFactory.`);
+    } catch (err) {
+      console.warn('[sync-standard] ForexFactory sync failed (keeping cached):', err.message);
+    }
+  }
+
+  // 3. Backfill D-1 real market volatility (skip if already backfilled)
+  let yesterdayVol = { spxPct: null, btcPct: null };
+  const alreadyBackfilled = state.backfilledDates.includes(yesterdayKey);
+  if (!alreadyBackfilled) {
+    yesterdayVol = await fetchDailyVolatility(yesterdayKey);
+    if (yesterdayVol.btcPct || yesterdayVol.spxPct) {
+      state.backfilledDates = [...state.backfilledDates.slice(-60), yesterdayKey];
+
+      // If yesterday had an FOMC/CPI/NFP event, prepend real 24h return into historySeries
+      const yEvents = mergedEvents.filter((ev) => ev.date === yesterdayKey && ev.historySeries);
+      for (const ev of yEvents) {
+        const series = standardData.historySeries[ev.historySeries];
+        const shortDate = yesterdayKey.slice(2).replace(/-/g, '/');
+        if (series && !series.records.some((r) => r.date === shortDate)) {
+          const spxStr = yesterdayVol.spxPct || '—';
+          const btcStr = yesterdayVol.btcPct || '—';
+          const positive = !(spxStr.startsWith('-') || btcStr.startsWith('-'));
+          series.records.unshift({
+            date: shortDate,
+            outcome: '实盘回填',
+            type: positive ? 'primary' : 'secondary',
+            spx: spxStr,
+            btc: btcStr,
+            positive,
+          });
+          series.records = series.records.slice(0, 8);
+        }
+      }
+      console.log(
+        `[sync-standard] Backfilled ${yesterdayKey} volatility: SPX=${yesterdayVol.spxPct || 'N/A'}, BTC=${yesterdayVol.btcPct || 'N/A'}`
+      );
+    }
+  } else {
+    const existingSnap = readJson(snapshotPath, null);
+    if (existingSnap?.yesterday?.date === yesterdayKey) {
+      yesterdayVol = {
+        spxPct: existingSnap.yesterday.spxChange || null,
+        btcPct: existingSnap.yesterday.btcChange || null,
+      };
+    }
+    console.log(`[sync-standard] Skipping D-1 volatility backfill (${yesterdayKey} already cached).`);
+  }
+
+  standardData.updatedAt = todayKey;
+  standardData.events = mergedEvents;
+  writeJson(standardEventsPath, standardData);
+
+  // Combine standard + agent events for daily D / D-1 snapshot
+  const agentData = readJson(agentEventsPath, { events: [] });
+  const combinedEvents = [...mergedEvents, ...(agentData.events || [])];
+
+  const buildDay = (dateKey, label, vol = null) => {
+    const dayEvents = combinedEvents.filter((ev) => ev.date === dateKey);
+    const session = resolveMarketSession(dateKey, dayEvents);
+    return {
+      date: dateKey,
+      label,
+      weekday: getWeekdayLabel(dateKey),
+      ...session,
+      spxChange: vol?.spxPct || null,
+      btcChange: vol?.btcPct || null,
+      eventCount: dayEvents.length,
+      events: dayEvents.map((ev) => ({
+        id: ev.id,
+        category: ev.category,
+        shortTag: ev.shortTag,
+        title: ev.title,
+        timeDisplay: ev.timeDisplay,
+        summary: ev.summary,
+      })),
+    };
+  };
+
+  const snapshot = {
+    generatedAt: new Date().toISOString(),
+    timezone: 'Asia/Shanghai',
+    today: buildDay(todayKey, '当日'),
+    yesterday: buildDay(yesterdayKey, '前一日', yesterdayVol),
+  };
+
+  writeJson(snapshotPath, snapshot);
+
+  state.lastStandardSyncDate = todayKey;
+  writeJson(statePath, state);
+}
+
+main().catch((err) => {
+  console.error('[sync-standard] Fatal error:', err);
+  process.exit(1);
+});

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "sync:daily": "node scripts/sync-daily-events.mjs"
+    "sync:standard": "node scripts/sync-standard.mjs",
+    "sync:official": "node scripts/sync-standard.mjs --force-official"
   },
   "dependencies": {
     "react": "^19.0.0",

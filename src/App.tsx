@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import rawDataset from './data/events.json';
+import rawStandard from './data/standard-events.json';
+import rawAgent from './data/agent-events.json';
 import rawSnapshot from './data/daily-snapshot.json';
-import type { CalendarDataset, CalendarEvent, FilterCategory } from './types';
+import type {
+  AgentDataset,
+  CalendarEvent,
+  EventCategory,
+  FilterCategory,
+  StandardDataset,
+} from './types';
 import {
   LEAD_TIMES,
   downloadAllEventsICS,
@@ -15,8 +22,16 @@ import { CalendarGrid } from './components/CalendarGrid';
 import { EventInspector, type DailySnapshotData } from './components/EventInspector';
 import { EventDetailModal } from './components/EventDetailModal';
 
-const dataset = rawDataset as CalendarDataset;
+const standardDataset = rawStandard as StandardDataset;
+const agentDataset = rawAgent as AgentDataset;
 const dailySnapshot = rawSnapshot as DailySnapshotData;
+
+const CATEGORY_RANK: Record<EventCategory, number> = {
+  fed: 0,
+  macro: 1,
+  politics: 2,
+  holiday: 3,
+};
 
 const REMINDERS_STORAGE_KEY = 'macropulse-reminders-v1';
 const LEAD_TIME_STORAGE_KEY = 'macropulse-lead-time-idx';
@@ -31,7 +46,7 @@ function loadInitialReminders(): Set<string> {
   } catch {
     // ignore storage errors
   }
-  return new Set<string>(['2026-12-16']);
+  return new Set<string>(['2026-12-09']);
 }
 
 function loadInitialLeadIdx(): number {
@@ -50,27 +65,44 @@ export function App() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const todayKey = useMemo(() => getTodayKey(new Date(nowMs)), [nowMs]);
 
-  const eventsByDate = useMemo(() => {
-    const map: Record<string, CalendarEvent> = {};
-    for (const ev of dataset.events) {
-      map[ev.date] = ev;
+  // Merge standard + agent events, deduplicating by id and prioritizing standard official feeds
+  const allEvents = useMemo(() => {
+    const byId = new Map<string, CalendarEvent>();
+    for (const ev of standardDataset.events) {
+      byId.set(ev.id, ev);
     }
-    return map;
+    for (const ev of agentDataset.events) {
+      if (!byId.has(ev.id)) {
+        byId.set(ev.id, ev);
+      }
+    }
+    return Array.from(byId.values()).sort((a, b) => {
+      if (a.date !== b.date) return a.date.localeCompare(b.date);
+      return CATEGORY_RANK[a.category] - CATEGORY_RANK[b.category];
+    });
   }, []);
 
+  const eventsByDate = useMemo(() => {
+    const map: Record<string, CalendarEvent[]> = {};
+    for (const ev of allEvents) {
+      if (!map[ev.date]) map[ev.date] = [];
+      map[ev.date].push(ev);
+    }
+    return map;
+  }, [allEvents]);
+
   const upcomingHighRisk = useMemo(() => {
-    const future = dataset.events
+    const future = allEvents
       .filter((ev) => getEventTimestamp(ev) > nowMs - 12 * 3600 * 1000)
       .sort((a, b) => getEventTimestamp(a) - getEventTimestamp(b));
 
     const high = future.filter((ev) => ev.priority === 'high');
     if (high.length >= 3) return high.slice(0, 3);
     return future.slice(0, 3);
-  }, [nowMs]);
+  }, [allEvents, nowMs]);
 
   const initialDate = useMemo(() => {
-    const firstHigh = upcomingHighRisk[0]?.date;
-    return firstHigh || todayKey;
+    return upcomingHighRisk[0]?.date || todayKey;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [initialYear, initialMonth] = useMemo(() => {
@@ -89,7 +121,6 @@ export function App() {
     typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
   );
 
-  // Live countdown ticker every 30s
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 30000);
     return () => window.clearInterval(timer);
@@ -171,10 +202,11 @@ export function App() {
     });
   };
 
-  const selectedEvent = eventsByDate[selectedDate];
+  const selectedDayEvents = eventsByDate[selectedDate] || [];
+  const primarySelectedEvent = selectedDayEvents[0];
   const currentLeadTime = LEAD_TIMES[leadIdx];
-  const activeHistorySeries = selectedEvent?.historySeries || 'fomc';
-  const activeHistoryData = dataset.historySeries[activeHistorySeries];
+  const activeHistorySeries = primarySelectedEvent?.historySeries || 'fomc';
+  const activeHistoryData = standardDataset.historySeries[activeHistorySeries];
 
   return (
     <div className="min-h-screen bg-surface text-on-surface">
@@ -186,7 +218,7 @@ export function App() {
           onJumpToday={handleJumpToday}
           isDark={isDark}
           onToggleTheme={handleToggleTheme}
-          onExportAll={() => downloadAllEventsICS(dataset.events, currentLeadTime.minutes)}
+          onExportAll={() => downloadAllEventsICS(allEvents, currentLeadTime.minutes)}
         />
 
         <CountdownStrip
@@ -197,12 +229,10 @@ export function App() {
           onSelectEvent={(ev) => handleJumpDate(ev.date)}
         />
 
-        {/* Mobile / Tablet Filter Chips */}
         <section aria-label="事件颜色图例与筛选" className="xl:hidden">
           <FilterChips activeFilter={activeFilter} onChange={setActiveFilter} compact />
         </section>
 
-        {/* Main Workspace: 1-col Mobile, 12-col Desktop */}
         <main className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
           <div className="lg:col-span-8">
             <CalendarGrid
@@ -222,7 +252,7 @@ export function App() {
           <div className="lg:col-span-4">
             <EventInspector
               selectedDate={selectedDate}
-              event={selectedEvent}
+              events={selectedDayEvents}
               isReminded={remindedDates.has(selectedDate)}
               leadTimeLabel={currentLeadTime.label}
               leadTimeMinutes={currentLeadTime.minutes}
@@ -235,11 +265,10 @@ export function App() {
           </div>
         </main>
 
-        {/* Subtle Footer */}
         <footer className="pt-gutter-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
           <span>MacroPulse · 美股与加密货币宏观交易日历（数据自 2026/12 起）</span>
           <span className="font-mono text-mono-sm tabular-nums">
-            每日同步：{dailySnapshot.today.date} · 覆盖 {dataset.events.length} 项重点事件
+            最近同步：{dailySnapshot.today.date} · 覆盖 {allEvents.length} 项重点事件
           </span>
         </footer>
       </div>
@@ -251,7 +280,9 @@ export function App() {
           isReminded={remindedDates.has(modalEvent.date)}
           leadTimeLabel={currentLeadTime.label}
           leadTimeMinutes={currentLeadTime.minutes}
-          historyData={modalEvent.historySeries ? dataset.historySeries[modalEvent.historySeries] : undefined}
+          historyData={
+            modalEvent.historySeries ? standardDataset.historySeries[modalEvent.historySeries] : undefined
+          }
           onCycleLeadTime={handleCycleLeadTime}
           onToggleRemind={handleToggleRemind}
           onClose={() => setModalEvent(null)}

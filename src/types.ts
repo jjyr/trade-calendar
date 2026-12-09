@@ -2,6 +2,8 @@ export type EventCategory = 'fed' | 'politics' | 'holiday' | 'macro';
 
 export type FilterCategory = 'all' | EventCategory;
 
+export type EventSource = 'official' | 'forexfactory' | 'agent';
+
 export interface EventMetric {
   label: string;
   value: string;
@@ -25,7 +27,7 @@ export interface CalendarEvent {
   shortTag: string; // desktop short tag (4-6 chars)
   mobileTag: string; // mobile compact tag (2 chars)
   title: string;
-  timeDisplay: string; // e.g. "2026/12/16 · ET 14:00 (北京次日 03:00)"
+  timeDisplay: string; // e.g. "2026/12/09 · ET 14:00 (北京次日 03:00)"
   countdownHint: string; // short hint shown in countdown strip
   priority?: 'high' | 'normal'; // high-risk events appear in top countdown strip
   summary: string;
@@ -37,6 +39,8 @@ export interface CalendarEvent {
   };
   metrics?: EventMetric[];
   historySeries?: 'fomc' | 'cpi' | 'nfp';
+  source?: EventSource;
+  sourceUrl?: string;
 }
 
 export interface HistorySeriesData {
@@ -46,9 +50,14 @@ export interface HistorySeriesData {
   records: HistoricalRecord[];
 }
 
-export interface CalendarDataset {
+export interface StandardDataset {
   version: string;
   updatedAt: string;
   historySeries: Record<'fomc' | 'cpi' | 'nfp', HistorySeriesData>;
+  events: CalendarEvent[];
+}
+
+export interface AgentDataset {
+  updatedAt: string;
   events: CalendarEvent[];
 }

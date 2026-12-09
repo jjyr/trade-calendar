@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T12:29:57.085Z",
+  "generatedAt": "2026-12-09T12:44:57.210Z",
   "timezone": "Asia/Shanghai",
   "today": {
     "date": "2026-12-09",
@@ -8,8 +8,19 @@
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
-    "eventCount": 0,
-    "events": []
+    "spxChange": null,
+    "btcChange": null,
+    "eventCount": 1,
+    "events": [
+      {
+        "id": "fomc-2026-12-09",
+        "category": "fed",
+        "shortTag": "FOMC 点阵图",
+        "title": "美联储 12月 FOMC 利率决议与点阵图",
+        "timeDisplay": "2026/12/09 · ET 14:00 (北京次日 03:00)",
+        "summary": "利率决议与季度经济预测（SEP/点阵图）同步公布，决议前 30 分钟流动性明显变薄。"
+      }
+    ]
   },
   "yesterday": {
     "date": "2026-12-08",
@@ -18,6 +29,8 @@
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
+    "spxChange": "+0.5%",
+    "btcChange": "-0.2%",
     "eventCount": 0,
     "events": []
   }

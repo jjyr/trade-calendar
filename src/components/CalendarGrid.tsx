@@ -7,7 +7,7 @@ interface CalendarGridProps {
   todayKey: string;
   selectedDate: string;
   activeFilter: FilterCategory;
-  eventsByDate: Record<string, CalendarEvent>;
+  eventsByDate: Record<string, CalendarEvent[]>;
   remindedDates: Set<string>;
   onSelectDate: (dateKey: string) => void;
   onPrevMonth: () => void;
@@ -36,16 +36,16 @@ export function CalendarGrid({
   const days: Array<{
     day: number;
     key: string;
-    event?: CalendarEvent;
-    matchesFilter: boolean;
+    matchingEvents: CalendarEvent[];
   }> = [];
 
   for (let d = 1; d <= daysInMonth; d++) {
     const key = formatDateKey(year, monthIndex, d);
-    const event = eventsByDate[key];
-    const matchesFilter = Boolean(event && (activeFilter === 'all' || event.category === activeFilter));
-    if (matchesFilter) visibleEventCount++;
-    days.push({ day: d, key, event, matchesFilter });
+    const dayEvents = eventsByDate[key] || [];
+    const matchingEvents =
+      activeFilter === 'all' ? dayEvents : dayEvents.filter((ev) => ev.category === activeFilter);
+    visibleEventCount += matchingEvents.length;
+    days.push({ day: d, key, matchingEvents });
   }
 
   return (
@@ -55,7 +55,6 @@ export function CalendarGrid({
     >
       {/* Month Header */}
       <div className="flex items-center justify-between gap-gutter-sm lg:gap-gutter-md">
-        {/* Mobile prev button */}
         <button
           type="button"
           onClick={onPrevMonth}
@@ -77,7 +76,6 @@ export function CalendarGrid({
           </span>
         </div>
 
-        {/* Mobile next button */}
         <button
           type="button"
           onClick={onNextMonth}
@@ -87,7 +85,6 @@ export function CalendarGrid({
           <span className="material-symbols-outlined text-[20px]">chevron_right</span>
         </button>
 
-        {/* Desktop prev/next group */}
         <div className="hidden lg:flex items-center gap-gutter-sm">
           <button
             type="button"
@@ -124,11 +121,13 @@ export function CalendarGrid({
           <div key={`empty-${idx}`} className="min-h-[50px] sm:min-h-[82px]" aria-hidden="true" />
         ))}
 
-        {days.map(({ day, key, event, matchesFilter }) => {
+        {days.map(({ day, key, matchingEvents }) => {
+          const primaryEvent = matchingEvents[0];
+          const extraCount = matchingEvents.length - 1;
           const isToday = key === todayKey;
           const isSelected = key === selectedDate;
           const isReminded = remindedDates.has(key);
-          const meta = matchesFilter && event ? CATEGORY_META[event.category] : null;
+          const meta = primaryEvent ? CATEGORY_META[primaryEvent.category] : null;
 
           const surfaceClass = meta
             ? `${meta.cellBg} ${meta.cellText}`
@@ -146,7 +145,7 @@ export function CalendarGrid({
               type="button"
               onClick={() => onSelectDate(key)}
               aria-pressed={isSelected}
-              aria-label={`${key}${event ? ` ${event.title}` : ''}`}
+              aria-label={`${key}${primaryEvent ? ` ${primaryEvent.title}` : ''}`}
               className={`min-h-[50px] sm:min-h-[82px] rounded-sm p-1 sm:p-gutter-sm flex flex-col items-center sm:items-start justify-between text-center sm:text-left transition-colors duration-state-change ease-state-change ${surfaceClass} ${borderClass}`}
             >
               {/* Top Row */}
@@ -156,7 +155,6 @@ export function CalendarGrid({
                   <span className="hidden sm:inline">{day}</span>
                 </span>
 
-                {/* Desktop right indicators */}
                 <div className="hidden sm:flex items-center gap-1">
                   {isReminded && (
                     <span
@@ -178,16 +176,20 @@ export function CalendarGrid({
               </div>
 
               {/* Bottom Tag */}
-              {matchesFilter && event ? (
-                <span className="font-body text-label-sm sm:text-body-sm font-semibold leading-tight w-full truncate">
-                  <span className="sm:hidden">{event.mobileTag}</span>
-                  <span className="hidden sm:inline">{event.shortTag}</span>
-                </span>
+              {primaryEvent ? (
+                <div className="w-full flex items-center justify-center sm:justify-between gap-1">
+                  <span className="font-body text-label-sm sm:text-body-sm font-semibold leading-tight truncate">
+                    <span className="sm:hidden">{primaryEvent.mobileTag}</span>
+                    <span className="hidden sm:inline">{primaryEvent.shortTag}</span>
+                  </span>
+                  {extraCount > 0 && (
+                    <span className="hidden sm:inline font-mono text-label-sm opacity-80 tabular-nums shrink-0">
+                      +{extraCount}
+                    </span>
+                  )}
+                </div>
               ) : (
-                <span
-                  className="sm:hidden w-1 h-1 rounded-full bg-outline-variant"
-                  aria-hidden="true"
-                />
+                <span className="sm:hidden w-1 h-1 rounded-full bg-outline-variant" aria-hidden="true" />
               )}
             </button>
           );

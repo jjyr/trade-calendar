@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T12:58:10.963Z",
+  "generatedAt": "2026-12-09T13:25:09.543Z",
   "timezone": "Asia/Shanghai",
   "today": {
     "date": "2026-12-09",
@@ -10,8 +10,16 @@
     "cryptoStatus": "24H 正常交易",
     "spxChange": null,
     "btcChange": null,
-    "eventCount": 1,
+    "eventCount": 2,
     "events": [
+      {
+        "id": "earn-2026-12-09-avgo",
+        "category": "earnings",
+        "shortTag": "AVGO 财报",
+        "title": "博通 AVGO 季度财报公布",
+        "timeDisplay": "2026/12/09 · 美股盘前/盘后财报",
+        "summary": "定制 AI 芯片（ASIC）与数据中心网络硬件核心风向标。"
+      },
       {
         "id": "fomc-2026-12-09",
         "category": "fed",

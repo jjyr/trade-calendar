@@ -30,7 +30,8 @@ const CATEGORY_RANK: Record<EventCategory, number> = {
   fed: 0,
   macro: 1,
   politics: 2,
-  holiday: 3,
+  earnings: 3,
+  holiday: 4,
 };
 
 const LEAD_TIME_STORAGE_KEY = 'macropulse-lead-time-idx';

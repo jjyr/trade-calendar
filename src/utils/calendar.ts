@@ -27,8 +27,8 @@ export const CATEGORY_META: Record<EventCategory, CategoryMeta> = {
     countdownColor: 'text-error',
   },
   politics: {
-    label: '美国政治',
-    filterLabel: '美国政治',
+    label: '政策监管',
+    filterLabel: '政策监管',
     cellBg: 'bg-secondary-container',
     cellText: 'text-on-secondary-container',
     dotBg: 'bg-secondary',
@@ -61,6 +61,18 @@ export const CATEGORY_META: Record<EventCategory, CategoryMeta> = {
     riskText: '风险等级：高波动',
     riskColor: 'text-tertiary',
     countdownColor: 'text-on-surface',
+  },
+  earnings: {
+    label: '重点财报',
+    filterLabel: '重点财报',
+    cellBg: 'bg-earnings-container',
+    cellText: 'text-on-earnings-container',
+    dotBg: 'bg-earnings',
+    badgeBg: 'bg-earnings-container',
+    badgeText: 'text-on-earnings-container',
+    riskText: '风险等级：板块联动',
+    riskColor: 'text-earnings',
+    countdownColor: 'text-earnings',
   },
 };
 

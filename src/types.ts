@@ -1,8 +1,8 @@
-export type EventCategory = 'fed' | 'politics' | 'holiday' | 'macro';
+export type EventCategory = 'fed' | 'politics' | 'holiday' | 'macro' | 'earnings';
 
 export type FilterCategory = 'all' | EventCategory;
 
-export type EventSource = 'official' | 'forexfactory' | 'agent';
+export type EventSource = 'official' | 'forexfactory' | 'tradingview' | 'agent';
 
 export interface EventMetric {
   label: string;

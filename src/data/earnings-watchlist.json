@@ -1,0 +1,189 @@
+[
+  {
+    "tvSymbol": "NASDAQ:NVDA",
+    "symbol": "NVDA",
+    "name": "英伟达 NVDA",
+    "shortTag": "NVDA 财报",
+    "mobileTag": "NVDA",
+    "market": "us",
+    "currency": "USD",
+    "priority": "high",
+    "sectorNote": "AI 算力与科技股总龙头，业绩与指引直接影响纳指与 AI 概念加密资产。"
+  },
+  {
+    "tvSymbol": "NYSE:TSM",
+    "symbol": "TSM",
+    "name": "台积电 TSM",
+    "shortTag": "TSM 财报",
+    "mobileTag": "TSM",
+    "market": "us",
+    "currency": "USD",
+    "priority": "high",
+    "sectorNote": "全球半导体代工与硬件周期风向标，毛利率与资本开支指引牵动费城半导体指数。"
+  },
+  {
+    "tvSymbol": "NASDAQ:AAPL",
+    "symbol": "AAPL",
+    "name": "苹果 AAPL",
+    "shortTag": "AAPL 财报",
+    "mobileTag": "AAPL",
+    "market": "us",
+    "currency": "USD",
+    "priority": "high",
+    "sectorNote": "消费电子与标普 500 核心权重，大中华区销量与 AI 换机周期为关键看点。"
+  },
+  {
+    "tvSymbol": "NASDAQ:MSFT",
+    "symbol": "MSFT",
+    "name": "微软 MSFT",
+    "shortTag": "MSFT 财报",
+    "mobileTag": "MSFT",
+    "market": "us",
+    "currency": "USD",
+    "priority": "high",
+    "sectorNote": "Azure 云增速与 AI 资本开支指引直接决定软件与算力产业链情绪。"
+  },
+  {
+    "tvSymbol": "NASDAQ:GOOGL",
+    "symbol": "GOOGL",
+    "name": "谷歌 GOOGL",
+    "shortTag": "GOOGL 财报",
+    "mobileTag": "谷歌",
+    "market": "us",
+    "currency": "USD",
+    "sectorNote": "数字广告景气度与云业务利润率的重要风向标。"
+  },
+  {
+    "tvSymbol": "NASDAQ:AMZN",
+    "symbol": "AMZN",
+    "name": "亚马逊 AMZN",
+    "shortTag": "AMZN 财报",
+    "mobileTag": "AMZN",
+    "market": "us",
+    "currency": "USD",
+    "sectorNote": "AWS 云增长与美国零售消费韧性的双重指标。"
+  },
+  {
+    "tvSymbol": "NASDAQ:META",
+    "symbol": "META",
+    "name": "Meta 财报",
+    "shortTag": "META 财报",
+    "mobileTag": "META",
+    "market": "us",
+    "currency": "USD",
+    "sectorNote": "数字广告增速与 AI 基础设施资本开支指引备受关注。"
+  },
+  {
+    "tvSymbol": "NASDAQ:TSLA",
+    "symbol": "TSLA",
+    "name": "特斯拉 TSLA",
+    "shortTag": "TSLA 财报",
+    "mobileTag": "TSLA",
+    "market": "us",
+    "currency": "USD",
+    "sectorNote": "汽车毛利率、自动驾驶与机器人进展常引发高波动盘后行情。"
+  },
+  {
+    "tvSymbol": "NASDAQ:AVGO",
+    "symbol": "AVGO",
+    "name": "博通 AVGO",
+    "shortTag": "AVGO 财报",
+    "mobileTag": "AVGO",
+    "market": "us",
+    "currency": "USD",
+    "priority": "high",
+    "sectorNote": "定制 AI 芯片（ASIC）与数据中心网络硬件核心风向标。"
+  },
+  {
+    "tvSymbol": "NASDAQ:COIN",
+    "symbol": "COIN",
+    "name": "Coinbase COIN",
+    "shortTag": "COIN 财报",
+    "mobileTag": "COIN",
+    "market": "us",
+    "currency": "USD",
+    "sectorNote": "美股合规加密交易所风向标，现货成交量与托管规模反映机构活跃度。"
+  },
+  {
+    "tvSymbol": "NASDAQ:MSTR",
+    "symbol": "MSTR",
+    "name": "Strategy MSTR",
+    "shortTag": "MSTR 财报",
+    "mobileTag": "MSTR",
+    "market": "us",
+    "currency": "USD",
+    "sectorNote": "BTC 财库杠杆代理标的，持仓增发计划与溢价率对加密情绪有放大效应。"
+  },
+  {
+    "tvSymbol": "HKEX:700",
+    "symbol": "0700.HK",
+    "name": "腾讯控股",
+    "shortTag": "腾讯财报",
+    "mobileTag": "腾讯",
+    "market": "cn",
+    "currency": "HKD",
+    "priority": "high",
+    "sectorNote": "港股恒生科技权重核心，游戏、视频号广告与 AI 投入牵动中概整体风险偏好。"
+  },
+  {
+    "tvSymbol": "NYSE:BABA",
+    "symbol": "BABA",
+    "name": "阿里巴巴 BABA",
+    "shortTag": "阿里财报",
+    "mobileTag": "阿里",
+    "market": "cn",
+    "currency": "USD",
+    "priority": "high",
+    "sectorNote": "中国消费电商与阿里云 AI 资本开支风向标，直接带动中概股盘前波动。"
+  },
+  {
+    "tvSymbol": "NASDAQ:PDD",
+    "symbol": "PDD",
+    "name": "拼多多 PDD",
+    "shortTag": "拼多多财报",
+    "mobileTag": "拼多",
+    "market": "cn",
+    "currency": "USD",
+    "sectorNote": "国内消费下沉与 Temu 跨境电商增速及关税冲击的重要检验窗口。"
+  },
+  {
+    "tvSymbol": "HKEX:3690",
+    "symbol": "3690.HK",
+    "name": "美团",
+    "shortTag": "美团财报",
+    "mobileTag": "美团",
+    "market": "cn",
+    "currency": "HKD",
+    "sectorNote": "中国本地生活与服务消费景气度核心权重股。"
+  },
+  {
+    "tvSymbol": "HKEX:1810",
+    "symbol": "1810.HK",
+    "name": "小米集团",
+    "shortTag": "小米财报",
+    "mobileTag": "小米",
+    "market": "cn",
+    "currency": "HKD",
+    "sectorNote": "消费电子、智能汽车交付与毛利率表现牵动港股硬件与新能源板块。"
+  },
+  {
+    "tvSymbol": "NASDAQ:JD",
+    "symbol": "JD",
+    "name": "京东 JD",
+    "shortTag": "京东财报",
+    "mobileTag": "京东",
+    "market": "cn",
+    "currency": "USD",
+    "sectorNote": "中国以旧换新与家电数码消费景气度指标。"
+  },
+  {
+    "tvSymbol": "HKEX:1211",
+    "symbol": "1211.HK",
+    "name": "比亚迪",
+    "shortTag": "比亚迪财报",
+    "mobileTag": "比亚",
+    "market": "cn",
+    "currency": "HKD",
+    "sectorNote": "全球新能源车销量与智驾出海龙头，影响汽车与锂电产业链情绪。"
+  }
+]

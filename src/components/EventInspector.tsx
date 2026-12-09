@@ -32,6 +32,7 @@ export interface DailySnapshotData {
 const SOURCE_LABELS: Record<EventSource, string> = {
   official: '官方日程',
   forexfactory: 'ForexFactory',
+  tradingview: 'TradingView',
   agent: 'Agent 发现',
 };
 

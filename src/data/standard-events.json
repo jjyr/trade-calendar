@@ -122,6 +122,40 @@
   },
   "events": [
     {
+      "id": "earn-2026-12-09-avgo",
+      "date": "2026-12-09",
+      "isoTime": "2026-12-09T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "AVGO 财报",
+      "mobileTag": "AVGO",
+      "title": "博通 AVGO 季度财报公布",
+      "timeDisplay": "2026/12/09 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "定制 AI 芯片（ASIC）与数据中心网络硬件核心风向标。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$3.32",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$3.83",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-AVGO/financials-earnings/"
+    },
+    {
       "id": "fomc-2026-12-09",
       "date": "2026-12-09",
       "isoTime": "2026-12-09T19:00:00.000Z",
@@ -264,6 +298,74 @@
       "sourceUrl": "https://www.nyse.com/markets/hours-calendars"
     },
     {
+      "id": "earn-2027-01-21-tsm",
+      "date": "2027-01-21",
+      "isoTime": "2027-01-21T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "TSM 财报",
+      "mobileTag": "TSM",
+      "title": "台积电 TSM 季度财报公布",
+      "timeDisplay": "2027/01/21 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "全球半导体代工与硬件周期风向标，毛利率与资本开支指引牵动费城半导体指数。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：该标的与风险偏好 / AI 叙事 / BTC 代理情绪高度联动，注意盘后波动。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$4.54",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$5.08",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NYSE-TSM/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-01-26-msft",
+      "date": "2027-01-26",
+      "isoTime": "2027-01-26T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "MSFT 财报",
+      "mobileTag": "MSFT",
+      "title": "微软 MSFT 季度财报公布",
+      "timeDisplay": "2027/01/26 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "Azure 云增速与 AI 资本开支指引直接决定软件与算力产业链情绪。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$4.89",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$4.87",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-MSFT/financials-earnings/"
+    },
+    {
       "id": "fomc-2027-01-27",
       "date": "2027-01-27",
       "isoTime": "2027-01-27T19:00:00Z",
@@ -286,6 +388,210 @@
       "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     {
+      "id": "earn-2027-02-02-googl",
+      "date": "2027-02-02",
+      "isoTime": "2027-02-02T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "GOOGL 财报",
+      "mobileTag": "谷歌",
+      "title": "谷歌 GOOGL 季度财报公布",
+      "timeDisplay": "2027/02/02 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "数字广告景气度与云业务利润率的重要风向标。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$2.12",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$3.18",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-GOOGL/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-02-03-meta",
+      "date": "2027-02-03",
+      "isoTime": "2027-02-03T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "META 财报",
+      "mobileTag": "META",
+      "title": "Meta 财报 季度财报公布",
+      "timeDisplay": "2027/02/03 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "数字广告增速与 AI 基础设施资本开支指引备受关注。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$3.83",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$8.37",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-META/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-02-03-tsla",
+      "date": "2027-02-03",
+      "isoTime": "2027-02-03T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "TSLA 财报",
+      "mobileTag": "TSLA",
+      "title": "特斯拉 TSLA 季度财报公布",
+      "timeDisplay": "2027/02/03 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "汽车毛利率、自动驾驶与机器人进展常引发高波动盘后行情。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$0.48",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$0.46",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-TSLA/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-02-04-aapl",
+      "date": "2027-02-04",
+      "isoTime": "2027-02-04T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "AAPL 财报",
+      "mobileTag": "AAPL",
+      "title": "苹果 AAPL 季度财报公布",
+      "timeDisplay": "2027/02/04 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "消费电子与标普 500 核心权重，大中华区销量与 AI 换机周期为关键看点。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$2.10",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$2.90",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-AAPL/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-02-04-amzn",
+      "date": "2027-02-04",
+      "isoTime": "2027-02-04T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "AMZN 财报",
+      "mobileTag": "AMZN",
+      "title": "亚马逊 AMZN 季度财报公布",
+      "timeDisplay": "2027/02/04 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "AWS 云增长与美国零售消费韧性的双重指标。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$1.89",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$2.40",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-AMZN/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-02-10-mstr",
+      "date": "2027-02-10",
+      "isoTime": "2027-02-10T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "MSTR 财报",
+      "mobileTag": "MSTR",
+      "title": "Strategy MSTR 季度财报公布",
+      "timeDisplay": "2027/02/10 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "BTC 财库杠杆代理标的，持仓增发计划与溢价率对加密情绪有放大效应。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：该标的与风险偏好 / AI 叙事 / BTC 代理情绪高度联动，注意盘后波动。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$44.75",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$1.88",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-MSTR/financials-earnings/"
+    },
+    {
       "id": "nyse-2027-02-15",
       "date": "2027-02-15",
       "isoTime": "2027-02-15T14:30:00Z",
@@ -300,6 +606,108 @@
       "cryptoNote": "加密：美盘缺席期间谨防流动性不足引发的急跌急涨。",
       "source": "official",
       "sourceUrl": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+      "id": "earn-2027-02-18-coin",
+      "date": "2027-02-18",
+      "isoTime": "2027-02-18T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "COIN 财报",
+      "mobileTag": "COIN",
+      "title": "Coinbase COIN 季度财报公布",
+      "timeDisplay": "2027/02/18 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "美股合规加密交易所风向标，现货成交量与托管规模反映机构活跃度。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：该标的与风险偏好 / AI 叙事 / BTC 代理情绪高度联动，注意盘后波动。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$2.51",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$-0.07",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-COIN/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-02-24-nvda",
+      "date": "2027-02-24",
+      "isoTime": "2027-02-24T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "NVDA 财报",
+      "mobileTag": "NVDA",
+      "title": "英伟达 NVDA 季度财报公布",
+      "timeDisplay": "2027/02/24 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "AI 算力与科技股总龙头，业绩与指引直接影响纳指与 AI 概念加密资产。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：该标的与风险偏好 / AI 叙事 / BTC 代理情绪高度联动，注意盘后波动。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$2.68",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$2.86",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-NVDA/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-03-11-jd",
+      "date": "2027-03-11",
+      "isoTime": "2027-03-11T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "京东财报",
+      "mobileTag": "京东",
+      "title": "京东 JD 季度财报公布",
+      "timeDisplay": "2027/03/11 · 美股盘前/盘后财报",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "中国以旧换新与家电数码消费景气度指标。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$0.88",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$0.49",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-JD/financials-earnings/"
     },
     {
       "id": "fomc-2027-03-17",
@@ -324,6 +732,176 @@
       "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     {
+      "id": "earn-2027-03-19-3690-hk",
+      "date": "2027-03-19",
+      "isoTime": "2027-03-19T09:00:00Z",
+      "category": "earnings",
+      "shortTag": "美团财报",
+      "mobileTag": "美团",
+      "title": "美团 季度财报公布",
+      "timeDisplay": "2027/03/19 · 港股盘后预计公布",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "中国本地生活与服务消费景气度核心权重股。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "HK$0.04",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "HK$0.03",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/HKEX-3690/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-03-22-pdd",
+      "date": "2027-03-22",
+      "isoTime": "2027-03-22T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "拼多多财报",
+      "mobileTag": "拼多",
+      "title": "拼多多 PDD 季度财报公布",
+      "timeDisplay": "2027/03/22 · 美股盘前/盘后财报",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "国内消费下沉与 Temu 跨境电商增速及关税冲击的重要检验窗口。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$3.13",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$3.25",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-PDD/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-03-23-1810-hk",
+      "date": "2027-03-23",
+      "isoTime": "2027-03-23T09:00:00Z",
+      "category": "earnings",
+      "shortTag": "小米财报",
+      "mobileTag": "小米",
+      "title": "小米集团 季度财报公布",
+      "timeDisplay": "2027/03/23 · 港股盘后预计公布",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "消费电子、智能汽车交付与毛利率表现牵动港股硬件与新能源板块。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "HK$0.02",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "HK$0.03",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/HKEX-1810/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-03-24-0700-hk",
+      "date": "2027-03-24",
+      "isoTime": "2027-03-24T09:00:00Z",
+      "category": "earnings",
+      "shortTag": "腾讯财报",
+      "mobileTag": "腾讯",
+      "title": "腾讯控股 季度财报公布",
+      "timeDisplay": "2027/03/24 · 港股盘后预计公布",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "港股恒生科技权重核心，游戏、视频号广告与 AI 投入牵动中概整体风险偏好。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "HK$1.08",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "HK$0.94",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/HKEX-700/financials-earnings/"
+    },
+    {
+      "id": "earn-2027-03-25-baba",
+      "date": "2027-03-25",
+      "isoTime": "2027-03-25T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "阿里财报",
+      "mobileTag": "阿里",
+      "title": "阿里巴巴 BABA 季度财报公布",
+      "timeDisplay": "2027/03/25 · 美股盘前/盘后财报",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "中国消费电商与阿里云 AI 资本开支风向标，直接带动中概股盘前波动。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$1.21",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$2.25",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NYSE-BABA/financials-earnings/"
+    },
+    {
       "id": "nyse-2027-03-26",
       "date": "2027-03-26",
       "isoTime": "2027-03-26T13:30:00Z",
@@ -338,6 +916,40 @@
       "cryptoNote": "加密：长周末期间成交偏淡，防范异常资金费率。",
       "source": "official",
       "sourceUrl": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+      "id": "earn-2027-03-30-1211-hk",
+      "date": "2027-03-30",
+      "isoTime": "2027-03-30T09:00:00Z",
+      "category": "earnings",
+      "shortTag": "比亚迪财报",
+      "mobileTag": "比亚",
+      "title": "比亚迪 季度财报公布",
+      "timeDisplay": "2027/03/30 · 港股盘后预计公布",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "normal",
+      "summary": "全球新能源车销量与智驾出海龙头，影响汽车与锂电产业链情绪。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "HK$0.16",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "HK$0.22",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/HKEX-1211/financials-earnings/"
     },
     {
       "id": "fomc-2027-04-28",

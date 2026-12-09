@@ -21,6 +21,10 @@
     --color-on-error: 255 255 255; /* #FFFFFF */
     --color-error-container: 255 218 214; /* #FFDAD6 */
     --color-on-error-container: 65 0 2; /* #410002 */
+    --color-earnings: 29 78 122; /* #1D4E7A */
+    --color-on-earnings: 255 255 255; /* #FFFFFF */
+    --color-earnings-container: 214 233 250; /* #D6E9FA */
+    --color-on-earnings-container: 12 40 66; /* #0C2842 */
     --color-background: 245 250 247; /* #F5FAF7 */
     --color-on-background: 23 29 27; /* #171D1B */
     --color-surface: 245 250 247; /* #F5FAF7 */
@@ -59,6 +63,10 @@
     --color-on-error: 105 0 5; /* #690005 */
     --color-error-container: 147 0 10; /* #93000A */
     --color-on-error-container: 255 218 214; /* #FFDAD6 */
+    --color-earnings: 164 205 245; /* #A4CDF5 */
+    --color-on-earnings: 14 50 82; /* #0E3252 */
+    --color-earnings-container: 24 68 107; /* #18446B */
+    --color-on-earnings-container: 214 233 250; /* #D6E9FA */
     --color-background: 15 20 19; /* #0F1413 */
     --color-on-background: 222 228 225; /* #DEE4E1 */
     --color-surface: 15 20 19; /* #0F1413 */

@@ -8,6 +8,7 @@ const dataDir = path.join(rootDir, 'src', 'data');
 
 const standardEventsPath = path.join(dataDir, 'standard-events.json');
 const agentEventsPath = path.join(dataDir, 'agent-events.json');
+const watchlistPath = path.join(dataDir, 'earnings-watchlist.json');
 const snapshotPath = path.join(dataDir, 'daily-snapshot.json');
 const statePath = path.join(dataDir, 'sync-state.json');
 
@@ -60,6 +61,16 @@ function shiftDays(dateKey, deltaDays) {
   const [y, m, d] = dateKey.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
   return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+}
+
+function getIsoWeekKey(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const dayNum = dt.getUTCDay() || 7;
+  dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil(((dt - yearStart) / 86400000 + 1) / 7);
+  return `${dt.getUTCFullYear()}-W${pad2(weekNo)}`;
 }
 
 function getWeekdayLabel(dateKey) {
@@ -418,23 +429,49 @@ async function fetchForexFactoryEvents(historySeries) {
   if (!res.ok) throw new Error(`FF fetch failed: ${res.status}`);
   const raw = await res.json();
 
-  const usdItems = raw.filter(
-    (item) => item.country === 'USD' && (item.impact === 'High' || item.impact === 'Holiday')
+  const relevantItems = raw.filter(
+    (item) =>
+      (item.country === 'USD' && (item.impact === 'High' || item.impact === 'Holiday')) ||
+      (item.country === 'CNY' && item.impact === 'High')
   );
 
-  // Group by (date + catalystBucket)
+  // Group by (country + date + catalystBucket)
   const buckets = new Map();
 
-  for (const item of usdItems) {
+  for (const item of relevantItems) {
     const dt = new Date(item.date);
-    const etDate = formatDateInTZ(dt, 'America/New_York');
-    if (etDate < MIN_DATE) continue;
+    const tz = item.country === 'CNY' ? 'Asia/Shanghai' : 'America/New_York';
+    const localDate = formatDateInTZ(dt, tz);
+    if (localDate < MIN_DATE) continue;
 
     const titleLower = item.title.toLowerCase();
     let bucketKey = `macro-${titleLower.replace(/[^a-z0-9]+/g, '-').slice(0, 24)}`;
     let kind = 'other';
 
-    if (
+    if (item.country === 'CNY') {
+      if (titleLower.includes('pmi')) {
+        bucketKey = 'cn-pmi';
+        kind = 'cn-pmi';
+      } else if (titleLower.includes('cpi')) {
+        bucketKey = 'cn-cpi';
+        kind = 'cn-cpi';
+      } else if (titleLower.includes('gdp')) {
+        bucketKey = 'cn-gdp';
+        kind = 'cn-gdp';
+      } else if (titleLower.includes('loan prime rate') || titleLower.includes('lpr')) {
+        bucketKey = 'cn-lpr';
+        kind = 'cn-lpr';
+      } else if (titleLower.includes('trade balance')) {
+        bucketKey = 'cn-trade';
+        kind = 'cn-trade';
+      } else if (titleLower.includes('industrial production') || titleLower.includes('retail sales')) {
+        bucketKey = 'cn-activity';
+        kind = 'cn-activity';
+      } else {
+        bucketKey = `cn-${titleLower.replace(/[^a-z0-9]+/g, '-').slice(0, 20)}`;
+        kind = 'cn-other';
+      }
+    } else if (
       titleLower.includes('federal funds rate') ||
       titleLower.includes('fomc statement') ||
       titleLower.includes('fomc press conference') ||
@@ -472,9 +509,9 @@ async function fetchForexFactoryEvents(historySeries) {
       kind = 'holiday';
     }
 
-    const mapKey = `${etDate}::${bucketKey}`;
+    const mapKey = `${item.country}::${localDate}::${bucketKey}`;
     if (!buckets.has(mapKey)) {
-      buckets.set(mapKey, { date: etDate, kind, items: [] });
+      buckets.set(mapKey, { country: item.country, date: localDate, kind, items: [] });
     }
     buckets.get(mapKey).items.push(item);
   }
@@ -593,6 +630,40 @@ async function fetchForexFactoryEvents(historySeries) {
     } else if (kind === 'holiday') {
       // Handled authoritatively by NYSE official holiday table
       continue;
+    } else if (kind.startsWith('cn-')) {
+      const cnMap = {
+        'cn-pmi': { shortTag: '中国 PMI', mobileTag: 'PMI', title: '中国制造业 / 非制造业 PMI' },
+        'cn-cpi': { shortTag: '中国 CPI', mobileTag: '中CPI', title: '中国 CPI / PPI 通胀数据' },
+        'cn-gdp': { shortTag: '中国 GDP', mobileTag: '中GDP', title: '中国季度 GDP 增速公布' },
+        'cn-lpr': { shortTag: '中国 LPR', mobileTag: 'LPR', title: '中国央行 LPR 贷款市场报价利率' },
+        'cn-trade': { shortTag: '中国贸易帐', mobileTag: '贸易', title: '中国进出口贸易帐数据' },
+        'cn-activity': { shortTag: '中国经济月报', mobileTag: '中宏观', title: '中国工业增加值与社零消费数据' },
+        'cn-other': { shortTag: '中国宏观', mobileTag: '中宏观', title: `中国 ${primaryItem.title}` },
+      };
+      const meta = cnMap[kind] || cnMap['cn-other'];
+      const metrics = [];
+      if (primaryItem.previous) metrics.push({ label: '前值', value: primaryItem.previous, tone: 'neutral' });
+      if (primaryItem.forecast) metrics.push({ label: '市场预期', value: primaryItem.forecast, tone: 'primary' });
+      metrics.push({ label: '市场影响', value: '中概/商品', tone: 'error' });
+
+      normalized.push({
+        id: `ff-cn-${date}-${kind}`,
+        date,
+        isoTime,
+        category: 'macro',
+        shortTag: meta.shortTag,
+        mobileTag: meta.mobileTag,
+        title: meta.title,
+        timeDisplay,
+        countdownHint: '中国高权重宏观数据',
+        priority: kind === 'cn-gdp' || kind === 'cn-pmi' || kind === 'cn-lpr' ? 'high' : 'normal',
+        summary: `${primaryItem.title}（前值 ${primaryItem.previous || '—'}，预期 ${primaryItem.forecast || '—'}），牵动中概股、恒生科技与大宗商品风险偏好。`,
+        usNote: '港美股：留意恒生科技、中概互联及铜/原油等中国需求敏感资产。',
+        cryptoNote: '加密：亚盘流动性时段易受离岸人民币与风险偏好共振影响。',
+        metrics,
+        source: 'forexfactory',
+        sourceUrl: 'https://www.forexfactory.com/calendar',
+      });
     } else {
       const labelMap = {
         pce: { shortTag: '核心 PCE', mobileTag: 'PCE', title: '美国核心 PCE 物价指数' },
@@ -634,6 +705,95 @@ async function fetchForexFactoryEvents(historySeries) {
   }
 
   return normalized;
+}
+
+/**
+ * Fetch upcoming earnings dates for the curated US & China mega-cap watchlist
+ * via a single TradingView Global Scanner POST request (zero API key, cached weekly).
+ */
+async function fetchWatchlistEarnings() {
+  const watchlist = readJson(watchlistPath, []);
+  if (!Array.isArray(watchlist) || watchlist.length === 0) return [];
+
+  const byTvSymbol = new Map(watchlist.map((w) => [w.tvSymbol, w]));
+  const res = await fetch('https://scanner.tradingview.com/global/scan', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+    body: JSON.stringify({
+      symbols: { tickers: watchlist.map((w) => w.tvSymbol) },
+      columns: [
+        'name',
+        'description',
+        'earnings_release_next_date',
+        'earnings_per_share_forecast_next_fq',
+        'earnings_per_share_fq',
+      ],
+    }),
+  });
+  if (!res.ok) throw new Error(`TradingView earnings fetch failed: ${res.status}`);
+  const json = await res.json();
+
+  const events = [];
+  for (const row of json.data || []) {
+    const meta = byTvSymbol.get(row.s);
+    if (!meta) continue;
+    const [, , nextTs, epsEst, epsLast] = row.d || [];
+    if (!nextTs) continue;
+
+    const dt = new Date(nextTs * 1000);
+    const tz = meta.market === 'cn' && meta.currency === 'HKD' ? 'Asia/Shanghai' : 'America/New_York';
+    const dateKey = formatDateInTZ(dt, tz);
+    if (dateKey < MIN_DATE) continue;
+
+    // Default US earnings to ET 16:05 (after close) and HK earnings to Beijing 17:00
+    const isoTime =
+      meta.currency === 'HKD' ? `${dateKey}T09:00:00Z` : `${dateKey}T21:05:00Z`;
+    const timeDisplay =
+      meta.currency === 'HKD'
+        ? `${dateKey.replace(/-/g, '/')} · 港股盘后预计公布`
+        : `${dateKey.replace(/-/g, '/')} · 美股盘前/盘后财报`;
+
+    const curPrefix = meta.currency === 'HKD' ? 'HK$' : '$';
+    const metrics = [];
+    if (typeof epsLast === 'number') {
+      metrics.push({ label: '上季 EPS', value: `${curPrefix}${epsLast.toFixed(2)}`, tone: 'neutral' });
+    }
+    if (typeof epsEst === 'number') {
+      metrics.push({ label: '预期 EPS', value: `${curPrefix}${epsEst.toFixed(2)}`, tone: 'primary' });
+    }
+    metrics.push({
+      label: '所属市场',
+      value: meta.market === 'cn' ? '中概/港股' : '美股权重',
+      tone: 'error',
+    });
+
+    const slug = meta.symbol.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    events.push({
+      id: `earn-${dateKey}-${slug}`,
+      date: dateKey,
+      isoTime,
+      category: 'earnings',
+      shortTag: meta.shortTag,
+      mobileTag: meta.mobileTag,
+      title: `${meta.name} 季度财报公布`,
+      timeDisplay,
+      countdownHint: `${meta.market === 'cn' ? '中概权重' : '美股权重'} · 留意业绩指引`,
+      priority: meta.priority || 'normal',
+      summary: meta.sectorNote,
+      usNote:
+        meta.market === 'cn'
+          ? '港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。'
+          : '美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。',
+      cryptoNote:
+        meta.symbol === 'NVDA' || meta.symbol === 'COIN' || meta.symbol === 'MSTR' || meta.symbol === 'TSM'
+          ? '加密：该标的与风险偏好 / AI 叙事 / BTC 代理情绪高度联动，注意盘后波动。'
+          : '加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。',
+      metrics,
+      source: 'tradingview',
+      sourceUrl: `https://www.tradingview.com/symbols/${meta.tvSymbol.replace(':', '-')}/financials-earnings/`,
+    });
+  }
+  return events;
 }
 
 /**
@@ -762,16 +922,19 @@ async function main() {
   const args = process.argv.slice(2);
   const forceOfficial = args.includes('--force-official');
   const forceFF = args.includes('--force-ff');
+  const forceEarnings = args.includes('--force-earnings');
   const dateArg = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
 
   const todayKey = dateArg || formatDateInTZ(new Date(), 'Asia/Shanghai');
   const yesterdayKey = shiftDays(todayKey, -1);
   const currentMonth = todayKey.slice(0, 7);
+  const currentWeek = getIsoWeekKey(todayKey);
 
   const state = readJson(statePath, {
     lastStandardSyncDate: null,
     lastFomcSyncMonth: null,
     lastFFSyncAt: null,
+    lastEarningsSyncWeek: null,
     backfilledDates: [],
   });
 
@@ -832,6 +995,20 @@ async function main() {
     } catch (err) {
       console.warn('[sync-standard] ForexFactory sync failed (keeping cached):', err.message);
     }
+  }
+
+  // 2b. Curated US & China mega-cap earnings (cached weekly to avoid duplicate scans)
+  if (forceEarnings || state.lastEarningsSyncWeek !== currentWeek) {
+    try {
+      const earningsEvents = await fetchWatchlistEarnings();
+      mergedEvents = mergeEventsById(mergedEvents, earningsEvents);
+      state.lastEarningsSyncWeek = currentWeek;
+      console.log(`[sync-standard] Synced ${earningsEvents.length} watchlist earnings dates from TradingView.`);
+    } catch (err) {
+      console.warn('[sync-standard] Watchlist earnings sync failed (keeping cached):', err.message);
+    }
+  } else {
+    console.log(`[sync-standard] Skipping watchlist earnings sync (already synced in ${currentWeek}).`);
   }
 
   // 3. Backfill D-1 real market volatility (skip if already backfilled)

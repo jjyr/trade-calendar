@@ -7,7 +7,7 @@ interface FilterChipsProps {
   compact?: boolean;
 }
 
-const CATEGORIES: EventCategory[] = ['fed', 'politics', 'macro', 'earnings', 'holiday'];
+const CATEGORIES: EventCategory[] = ['fed', 'politics', 'macro', 'earnings', 'holiday_us', 'holiday_cn'];
 
 export function FilterChips({ activeFilter, onChange, compact = false }: FilterChipsProps) {
   return (

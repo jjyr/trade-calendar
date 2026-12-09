@@ -25,6 +25,9 @@
     --color-on-earnings: 255 255 255; /* #FFFFFF */
     --color-earnings-container: 214 233 250; /* #D6E9FA */
     --color-on-earnings-container: 12 40 66; /* #0C2842 */
+    --color-holiday-cn: 75 93 42; /* #4B5D2A */
+    --color-holiday-cn-container: 230 236 210; /* #E6ECD2 */
+    --color-on-holiday-cn-container: 31 41 14; /* #1F290E */
     --color-background: 245 250 247; /* #F5FAF7 */
     --color-on-background: 23 29 27; /* #171D1B */
     --color-surface: 245 250 247; /* #F5FAF7 */
@@ -67,6 +70,9 @@
     --color-on-earnings: 14 50 82; /* #0E3252 */
     --color-earnings-container: 24 68 107; /* #18446B */
     --color-on-earnings-container: 214 233 250; /* #D6E9FA */
+    --color-holiday-cn: 189 208 148; /* #BDD094 */
+    --color-holiday-cn-container: 56 69 30; /* #38451E */
+    --color-on-holiday-cn-container: 224 236 196; /* #E0ECC4 */
     --color-background: 15 20 19; /* #0F1413 */
     --color-on-background: 222 228 225; /* #DEE4E1 */
     --color-surface: 15 20 19; /* #0F1413 */

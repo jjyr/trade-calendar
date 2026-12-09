@@ -1,4 +1,4 @@
-export type EventCategory = 'fed' | 'politics' | 'holiday' | 'macro' | 'earnings';
+export type EventCategory = 'fed' | 'politics' | 'macro' | 'earnings' | 'holiday_us' | 'holiday_cn';
 
 export type FilterCategory = 'all' | EventCategory;
 

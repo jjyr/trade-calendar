@@ -122,7 +122,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2026-12-24',
       date: '2026-12-24',
       isoTime: '2026-12-24T18:00:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '平安夜半日',
       mobileTag: '半日',
       title: '平安夜 · 美股提前收盘',
@@ -138,7 +138,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2026-12-25',
       date: '2026-12-25',
       isoTime: '2026-12-25T14:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '圣诞节休市',
       mobileTag: '圣诞',
       title: '圣诞节 · 美股全天休市',
@@ -154,14 +154,14 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-01-01',
       date: '2027-01-01',
       isoTime: '2027-01-01T14:30:00Z',
-      category: 'holiday',
-      shortTag: '元旦休市',
+      category: 'holiday_us',
+      shortTag: '美股元旦',
       mobileTag: '元旦',
-      title: '元旦 · 全球主要股市休市',
-      timeDisplay: '2027/01/01 · 美股 / A股 / 港股休市',
+      title: '元旦 · 美股全天休市',
+      timeDisplay: '2027/01/01 · NYSE / NASDAQ 休市',
       countdownHint: '新年首日休市',
-      summary: '新年法定节假日，美股、A 股与港股全天休市。',
-      usNote: '股市：全天休市，次个交易日恢复开盘。',
+      summary: '新年法定节假日，美股全天休市。',
+      usNote: '美股：全天休市，次个交易日恢复开盘。',
       cryptoNote: '加密：关注跨年资金费率变化与机构调仓动向。',
       source: 'official',
       sourceUrl: 'https://www.nyse.com/markets/hours-calendars',
@@ -170,7 +170,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-01-18',
       date: '2027-01-18',
       isoTime: '2027-01-18T14:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '马丁路德金',
       mobileTag: '休市',
       title: '马丁·路德·金纪念日 · 美股休市',
@@ -186,7 +186,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-02-15',
       date: '2027-02-15',
       isoTime: '2027-02-15T14:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '总统日休市',
       mobileTag: '休市',
       title: '总统日 · 美股全天休市',
@@ -202,7 +202,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-03-26',
       date: '2027-03-26',
       isoTime: '2027-03-26T13:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '耶稣受难日',
       mobileTag: '休市',
       title: '耶稣受难日 · 美股全天休市',
@@ -218,7 +218,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-05-31',
       date: '2027-05-31',
       isoTime: '2027-05-31T13:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '阵亡将士日',
       mobileTag: '休市',
       title: '阵亡将士纪念日 · 美股全天休市',
@@ -234,7 +234,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-06-18',
       date: '2027-06-18',
       isoTime: '2027-06-18T13:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '六月节休市',
       mobileTag: '休市',
       title: '六月节补休 · 美股全天休市',
@@ -250,7 +250,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-07-05',
       date: '2027-07-05',
       isoTime: '2027-07-05T13:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '独立日休市',
       mobileTag: '休市',
       title: '美国独立日补休 · 美股全天休市',
@@ -266,7 +266,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-09-06',
       date: '2027-09-06',
       isoTime: '2027-09-06T13:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '劳工节休市',
       mobileTag: '休市',
       title: '美国劳工节 · 美股全天休市',
@@ -282,7 +282,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-11-25',
       date: '2027-11-25',
       isoTime: '2027-11-25T14:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '感恩节休市',
       mobileTag: '休市',
       title: '感恩节 · 美股全天休市',
@@ -298,7 +298,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-11-26',
       date: '2027-11-26',
       isoTime: '2027-11-26T18:00:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '黑五半日',
       mobileTag: '半日',
       title: '感恩节次日 · 美股提前收盘',
@@ -314,7 +314,7 @@ function getOfficialUSMarketHolidays() {
       id: 'nyse-2027-12-24',
       date: '2027-12-24',
       isoTime: '2027-12-24T14:30:00Z',
-      category: 'holiday',
+      category: 'holiday_us',
       shortTag: '圣诞节休市',
       mobileTag: '圣诞',
       title: '圣诞节补休 · 美股全天休市',
@@ -341,7 +341,7 @@ function getOfficialChinaMarketHolidays() {
     id: `cn-holiday-${date}`,
     date,
     isoTime: `${date}T01:30:00Z`,
-    category: 'holiday',
+    category: 'holiday_cn',
     shortTag,
     mobileTag,
     title,
@@ -355,6 +355,13 @@ function getOfficialChinaMarketHolidays() {
   });
 
   return [
+    makeCnHoliday(
+      '2027-01-01',
+      'A股元旦',
+      '元旦',
+      '元旦 · A股/港股休市',
+      '新年法定假日，A 股与港股全天休市。'
+    ),
     ...cnyDays.map((d) =>
       makeCnHoliday(
         d,
@@ -963,7 +970,7 @@ function resolveMarketSession(dateKey, dayEvents) {
       cryptoStatus: '24H 正常交易',
     };
   }
-  const usHolidayEvent = dayEvents.find((ev) => ev.category === 'holiday' && ev.id.startsWith('nyse-'));
+  const usHolidayEvent = dayEvents.find((ev) => ev.category === 'holiday_us');
   if (usHolidayEvent) {
     const isHalfDay = usHolidayEvent.shortTag.includes('半日') || usHolidayEvent.title.includes('提前收盘');
     return {
@@ -972,7 +979,7 @@ function resolveMarketSession(dateKey, dayEvents) {
       cryptoStatus: '24H 交易 · 假期低流动',
     };
   }
-  const cnHolidayEvent = dayEvents.find((ev) => ev.category === 'holiday' && ev.id.startsWith('cn-holiday-'));
+  const cnHolidayEvent = dayEvents.find((ev) => ev.category === 'holiday_cn');
   if (cnHolidayEvent) {
     return {
       usMarketStatus: 'open',

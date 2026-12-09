@@ -73,6 +73,98 @@ function getIsoWeekKey(dateKey) {
   return `${dt.getUTCFullYear()}-W${pad2(weekNo)}`;
 }
 
+function getQuarterKey(dateKey) {
+  const [y, m] = dateKey.split('-').map(Number);
+  const q = Math.ceil(m / 3);
+  return `${y}-Q${q}`;
+}
+
+function getNthWeekdayOfMonth(year, month1Based, weekday, nth) {
+  const firstDay = new Date(Date.UTC(year, month1Based - 1, 1)).getUTCDay();
+  const offset = (weekday - firstDay + 7) % 7;
+  const day = 1 + offset + (nth - 1) * 7;
+  return `${year}-${pad2(month1Based)}-${pad2(day)}`;
+}
+
+function getLastWeekdayOfMonth(year, month1Based, weekday) {
+  const lastDate = new Date(Date.UTC(year, month1Based, 0));
+  const lastDay = lastDate.getUTCDate();
+  const lastDow = lastDate.getUTCDay();
+  const offset = (lastDow - weekday + 7) % 7;
+  return `${year}-${pad2(month1Based)}-${pad2(lastDay - offset)}`;
+}
+
+/**
+ * Dynamically generate quarterly US Quadruple Witching (3rd Friday of Mar/Jun/Sep/Dec,
+ * shifted to Thursday if Friday is a US market holiday) and Deribit Crypto Quarterly
+ * Options Expiry (last Friday of Mar/Jun/Sep/Dec at 08:00 UTC) for target years.
+ */
+function generateQuarterlyExpiries(years, usHolidayDateSet) {
+  const events = [];
+  const quarterMonths = [3, 6, 9, 12];
+
+  for (const year of years) {
+    for (const month of quarterMonths) {
+      const qLabel = `Q${month / 3}`;
+
+      // 1. US Quadruple Witching (3rd Friday; shifts to preceding Thursday if NYSE closed)
+      let witchingDate = getNthWeekdayOfMonth(year, month, 5, 3);
+      const shiftedForHoliday = usHolidayDateSet.has(witchingDate);
+      if (shiftedForHoliday) {
+        witchingDate = shiftDays(witchingDate, -1);
+      }
+      if (witchingDate >= MIN_DATE) {
+        const isDst = month >= 3 && month <= 10;
+        const isoTime = `${witchingDate}T${isDst ? '20' : '21'}:00:00Z`;
+        events.push({
+          id: `exp-us-witching-${year}-q${month / 3}`,
+          date: witchingDate,
+          isoTime,
+          category: 'macro',
+          shortTag: '美股四巫日',
+          mobileTag: '四巫日',
+          title: `美股 ${year} ${qLabel} 四巫日（季度期权期货交割）`,
+          timeDisplay: `${witchingDate.replace(/-/g, '/')} · ET 15:00-16:00 尾盘交割`,
+          countdownHint: '季度交割 · 尾盘放量扫单',
+          priority: 'normal',
+          summary: shiftedForHoliday
+            ? '因原周五逢美股休市，季度股指期货与期权交割提前至周四；尾盘成交量通常放大 2-3 倍。'
+            : '美股股指期货、股指期权与个股期权同日到期交割，尾盘最后 1 小时成交量常放大 2-3 倍。',
+          usNote: '美股：警惕尾盘无基本面驱动的剧烈扫单与钉盘（Pinning），关注下周 Gamma 解锁后的方向突破。',
+          cryptoNote: '加密：若美股尾盘波动外溢，留意 BTC 跟随纳指期货的短线脉冲。',
+          source: 'official',
+          sourceUrl: 'https://www.cboe.com/',
+        });
+      }
+
+      // 2. Crypto Quarterly Options Expiry (Last Friday of Mar/Jun/Sep/Dec, 08:00 UTC / 16:00 CST)
+      const cryptoDate = getLastWeekdayOfMonth(year, month, 5);
+      if (cryptoDate >= MIN_DATE) {
+        const isoTime = `${cryptoDate}T08:00:00Z`;
+        events.push({
+          id: `exp-crypto-quarterly-${year}-q${month / 3}`,
+          date: cryptoDate,
+          isoTime,
+          category: 'macro',
+          shortTag: 'BTC季交割',
+          mobileTag: '季交割',
+          title: `加密 ${year} ${qLabel} 季度期权大交割`,
+          timeDisplay: `${cryptoDate.replace(/-/g, '/')} · UTC 08:00 (北京 16:00)`,
+          countdownHint: '北京 16:00 · 季度期权交割',
+          priority: 'normal',
+          summary: 'BTC / ETH 季度期权集中到期交割（Deribit 等主流衍生品平台），名义持仓规模通常居全年高位。',
+          usNote: '美股：关注 COIN / MSTR 及现货加密 ETF 盘前联动情绪。',
+          cryptoNote: '加密：16:00 交割前易围绕 Max Pain 震荡，交割结束后常出现方向性变盘，避免高倍追单。',
+          source: 'official',
+          sourceUrl: 'https://www.deribit.com/',
+        });
+      }
+    }
+  }
+
+  return events;
+}
+
 function getWeekdayLabel(dateKey) {
   const [y, m, d] = dateKey.split('-').map(Number);
   return WEEKDAYS_ZH[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
@@ -1015,18 +1107,21 @@ async function main() {
   const forceOfficial = args.includes('--force-official');
   const forceFF = args.includes('--force-ff');
   const forceEarnings = args.includes('--force-earnings');
+  const forceRules = args.includes('--force-rules');
   const dateArg = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
 
   const todayKey = dateArg || formatDateInTZ(new Date(), 'Asia/Shanghai');
   const yesterdayKey = shiftDays(todayKey, -1);
   const currentMonth = todayKey.slice(0, 7);
   const currentWeek = getIsoWeekKey(todayKey);
+  const currentQuarter = getQuarterKey(todayKey);
 
   const state = readJson(statePath, {
     lastStandardSyncDate: null,
     lastFomcSyncMonth: null,
     lastFFSyncAt: null,
     lastEarningsSyncWeek: null,
+    lastRulesSyncQuarter: null,
     backfilledDates: [],
   });
 
@@ -1056,10 +1151,23 @@ async function main() {
     events: [],
   });
 
-  let mergedEvents = mergeEventsById(standardData.events, [
-    ...getOfficialUSMarketHolidays(),
-    ...getOfficialChinaMarketHolidays(),
-  ]);
+  let mergedEvents = standardData.events.filter((ev) => ev.date >= MIN_DATE);
+
+  // 0. Quarterly pure-rule schedules (holidays + US Quadruple Witching + Crypto Quarterly Expiry)
+  if (forceRules || state.lastRulesSyncQuarter !== currentQuarter) {
+    const usHolidays = getOfficialUSMarketHolidays();
+    const cnHolidays = getOfficialChinaMarketHolidays();
+    const usHolidayDateSet = new Set(usHolidays.map((h) => h.date));
+    const baseYear = Number(todayKey.slice(0, 4));
+    const expiries = generateQuarterlyExpiries([baseYear, baseYear + 1], usHolidayDateSet);
+    mergedEvents = mergeEventsById(mergedEvents, [...usHolidays, ...cnHolidays, ...expiries]);
+    state.lastRulesSyncQuarter = currentQuarter;
+    console.log(
+      `[sync-standard] Synced quarterly calendar rules for ${currentQuarter} (${expiries.length} expiries).`
+    );
+  } else {
+    console.log(`[sync-standard] Skipping quarterly rules (already synced in ${currentQuarter}).`);
+  }
 
   // 1. Official FOMC schedule: only scrape once per month (or when forced)
   if (forceOfficial || state.lastFomcSyncMonth !== currentMonth) {

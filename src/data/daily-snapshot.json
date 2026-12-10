@@ -1,15 +1,36 @@
 {
-  "generatedAt": "2026-12-09T13:47:03.905Z",
+  "generatedAt": "2026-12-10T01:00:04.739Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "label": "当日",
-    "weekday": "周三",
+    "weekday": "周四",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
     "spxChange": null,
     "btcChange": null,
+    "eventCount": 1,
+    "events": [
+      {
+        "id": "cpi-2026-12-10",
+        "category": "macro",
+        "shortTag": "12月 CPI",
+        "title": "美国 CPI 通胀数据公布",
+        "timeDisplay": "2026/12/10 · ET 08:30 (北京 21:30)",
+        "summary": "核心 CPI 与整体 CPI 同步公布（Core CPI y/y 前值 2.6%，预期 2.9%），直接定价利率预期。"
+      }
+    ]
+  },
+  "yesterday": {
+    "date": "2026-12-09",
+    "label": "前一日",
+    "weekday": "周三",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
+    "cryptoStatus": "24H 正常交易",
+    "spxChange": "+0.0%",
+    "btcChange": "+6.6%",
     "eventCount": 2,
     "events": [
       {
@@ -29,17 +50,5 @@
         "summary": "市场聚焦联邦基金利率（前值 4.00%，预期 4.25%），决议前 30 分钟流动性明显变薄。"
       }
     ]
-  },
-  "yesterday": {
-    "date": "2026-12-08",
-    "label": "前一日",
-    "weekday": "周二",
-    "usMarketStatus": "open",
-    "usMarketLabel": "美股正常开盘",
-    "cryptoStatus": "24H 正常交易",
-    "spxChange": "+0.5%",
-    "btcChange": "-0.2%",
-    "eventCount": 0,
-    "events": []
   }
 }

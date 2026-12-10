@@ -1,12 +1,20 @@
 {
   "version": "2026.12",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "historySeries": {
     "fomc": {
       "title": "历史议息日 24h 波动",
       "compactTitle": "近期 FOMC 24h 历史波动",
       "filterLabel": "利率变动",
       "records": [
+        {
+          "date": "26/12/09",
+          "outcome": "维持 4.00%",
+          "type": "secondary",
+          "spx": "+0.0%",
+          "btc": "+6.6%",
+          "positive": true
+        },
         {
           "date": "26/10/28",
           "outcome": "维持 4.00%",
@@ -168,7 +176,7 @@
       "priority": "high",
       "summary": "市场聚焦联邦基金利率（前值 4.00%，预期 4.25%），决议前 30 分钟流动性明显变薄。",
       "usNote": "美股：纳斯达克与罗素 2000 对点阵图及发布会措辞高度敏感，避免追高。",
-      "cryptoNote": "加密：BTC/ETH 合约建议提前降至 3x 以下，防范美联储主席发言双向插针。",
+      "cryptoNote": "加密：BTC/ETH 合约建议提前降至 3x 以下，防范发布会双向插针。",
       "checklist": {
         "risk": "风控要点：ET 13:30 后盘口深度下降，建议提前将合约杠杆降至 3x 以下并暂停窄幅网格。",
         "insight": "观察重点：对比点阵图路径与市场定价差，留意新闻发布会前后的反转脉冲。"

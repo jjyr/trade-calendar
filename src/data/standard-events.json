@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "historySeries": {
     "fomc": {
       "title": "历史议息日 24h 波动",
@@ -54,6 +54,14 @@
       "compactTitle": "近期 CPI 24h 历史波动",
       "filterLabel": "标普收涨",
       "records": [
+        {
+          "date": "26/12/10",
+          "outcome": "实盘回填",
+          "type": "secondary",
+          "spx": "-2.9%",
+          "btc": "-7.0%",
+          "positive": false
+        },
         {
           "date": "26/11/12",
           "outcome": "实盘回填",
@@ -197,7 +205,7 @@
         },
         {
           "label": "历史BTC均幅",
-          "value": "±0.8%",
+          "value": "±1.9%",
           "tone": "error"
         }
       ]

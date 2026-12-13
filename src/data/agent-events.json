@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-13",
   "events": [
+    {
+      "id": "agent-2027-01-03-120th-congress",
+      "date": "2027-01-03",
+      "isoTime": "2027-01-03T17:00:00Z",
+      "category": "politics",
+      "shortTag": "新国会开幕",
+      "mobileTag": "国会",
+      "title": "第 120 届美国国会正式开幕",
+      "timeDisplay": "2027/01/03 · ET 12:00 (北京次日 01:00)",
+      "countdownHint": "两院权力交接 · 政策窗口",
+      "priority": "high",
+      "summary": "第 120 届美国国会正式宣誓就职，民主党重新掌控参众两院并形成分裂政府，财政预算、关税及加密监管议程进入重新博弈期。",
+      "usNote": "美股：关注后续预算拨款、税收及贸易政策表态对军工、基建与科技权重板块的预期重估。",
+      "cryptoNote": "加密：国会金融委员会转向强监管监督，留意针对 SEC/CFTC 加密政策与稳定币细则的听证风向。",
+      "source": "agent",
+      "sourceUrl": "https://www.congress.gov/"
+    },
     {
       "id": "agent-2027-09-30-fy2028-budget",
       "date": "2027-09-30",

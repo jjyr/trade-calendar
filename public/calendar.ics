@@ -116,6 +116,20 @@ DESCRIPTION:新年法定节假日，美股全天休市。\n美股：全天休市
 URL:https://www.nyse.com/markets/hours-calendars
 END:VEVENT
 BEGIN:VEVENT
+UID:agent-2027-01-03-120th-congress@calendar.jjylab.com
+DTSTAMP:20261211T010000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:[政策监管] 第 120 届美国国会正式开幕
+DESCRIPTION:第 120 届美国国会正式宣誓就职，民主党重新掌控参众两院并形成分裂政府，财政预算、关税及加密监管议程进入重新博弈期。\n美股：关注后续预算拨款、税收及贸易政策表态对军工、基建与科技权重板块的预期重估。\n加密：国会金融委员会转向强监管监督，留意针对 SEC/CFTC 加密政策与稳定币细则的听证风向。\n来源：https://www.congress.gov/
+URL:https://www.congress.gov/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:第 120 届美国国会正式开幕
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:nyse-2027-01-18@calendar.jjylab.com
 DTSTAMP:20261211T010000Z
 DTSTART;VALUE=DATE:20270118

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-11T01:00:04.601Z",
+  "generatedAt": "2026-12-14T01:00:04.708Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "label": "当日",
-    "weekday": "周五",
+    "weekday": "周一",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
@@ -14,24 +14,15 @@
     "events": []
   },
   "yesterday": {
-    "date": "2026-12-10",
+    "date": "2026-12-13",
     "label": "前一日",
-    "weekday": "周四",
-    "usMarketStatus": "open",
-    "usMarketLabel": "美股正常开盘",
+    "weekday": "周日",
+    "usMarketStatus": "weekend",
+    "usMarketLabel": "周末休市",
     "cryptoStatus": "24H 正常交易",
-    "spxChange": "-2.9%",
-    "btcChange": "-7.0%",
-    "eventCount": 1,
-    "events": [
-      {
-        "id": "cpi-2026-12-10",
-        "category": "macro",
-        "shortTag": "12月 CPI",
-        "title": "美国 CPI 通胀数据公布",
-        "timeDisplay": "2026/12/10 · ET 08:30 (北京 21:30)",
-        "summary": "核心 CPI 与整体 CPI 同步公布（Core CPI y/y 前值 2.6%，预期 2.9%），直接定价利率预期。"
-      }
-    ]
+    "spxChange": null,
+    "btcChange": "-0.1%",
+    "eventCount": 0,
+    "events": []
   }
 }

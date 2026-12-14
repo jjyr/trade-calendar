@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "historySeries": {
     "fomc": {
       "title": "历史议息日 24h 波动",
@@ -246,6 +246,74 @@
         }
       ],
       "historySeries": "cpi",
+      "source": "forexfactory",
+      "sourceUrl": "https://www.forexfactory.com/calendar"
+    },
+    {
+      "id": "ff-2026-12-15-ppi",
+      "date": "2026-12-15",
+      "isoTime": "2026-12-15T13:30:00.000Z",
+      "category": "macro",
+      "shortTag": "美国 PPI",
+      "mobileTag": "PPI",
+      "title": "美国生产者物价指数 PPI",
+      "timeDisplay": "2026/12/15 · ET 08:30 (北京 21:30)",
+      "countdownHint": "高权重宏观数据公布",
+      "priority": "normal",
+      "summary": "Core PPI m/m（前值 0.3%，预期 0.2%），高影响美元宏观指标。",
+      "usNote": "美股：数据公布瞬间股指期货与美债收益率易快速重定价。",
+      "cryptoNote": "加密：留意数据公布前后 15 分钟的流动性波动。",
+      "metrics": [
+        {
+          "label": "前值",
+          "value": "0.3%",
+          "tone": "neutral"
+        },
+        {
+          "label": "市场预期",
+          "value": "0.2%",
+          "tone": "primary"
+        },
+        {
+          "label": "影响级别",
+          "value": "高权重",
+          "tone": "error"
+        }
+      ],
+      "source": "forexfactory",
+      "sourceUrl": "https://www.forexfactory.com/calendar"
+    },
+    {
+      "id": "ff-2026-12-16-retail",
+      "date": "2026-12-16",
+      "isoTime": "2026-12-16T13:30:00.000Z",
+      "category": "macro",
+      "shortTag": "零售销售",
+      "mobileTag": "零售",
+      "title": "美国零售销售月率",
+      "timeDisplay": "2026/12/16 · ET 08:30 (北京 21:30)",
+      "countdownHint": "高权重宏观数据公布",
+      "priority": "normal",
+      "summary": "Core Retail Sales m/m（前值 0.6%，预期 -0.1%），高影响美元宏观指标。",
+      "usNote": "美股：数据公布瞬间股指期货与美债收益率易快速重定价。",
+      "cryptoNote": "加密：留意数据公布前后 15 分钟的流动性波动。",
+      "metrics": [
+        {
+          "label": "前值",
+          "value": "0.6%",
+          "tone": "neutral"
+        },
+        {
+          "label": "市场预期",
+          "value": "-0.1%",
+          "tone": "primary"
+        },
+        {
+          "label": "影响级别",
+          "value": "高权重",
+          "tone": "error"
+        }
+      ],
       "source": "forexfactory",
       "sourceUrl": "https://www.forexfactory.com/calendar"
     },
@@ -775,7 +843,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$-0.07",
+          "value": "$-0.08",
           "tone": "primary"
         },
         {
@@ -822,6 +890,40 @@
       "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-NVDA/financials-earnings/"
     },
     {
+      "id": "earn-2027-03-11-avgo",
+      "date": "2027-03-11",
+      "isoTime": "2027-03-11T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "AVGO 财报",
+      "mobileTag": "AVGO",
+      "title": "博通 AVGO 季度财报公布",
+      "timeDisplay": "2027/03/11 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "定制 AI 芯片（ASIC）与数据中心网络硬件核心风向标。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$3.91",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$4.24",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-AVGO/financials-earnings/"
+    },
+    {
       "id": "earn-2027-03-11-jd",
       "date": "2027-03-11",
       "isoTime": "2027-03-11T21:05:00Z",
@@ -843,7 +945,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$0.49",
+          "value": "$0.48",
           "tone": "primary"
         },
         {
@@ -950,7 +1052,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$3.25",
+          "value": "$3.24",
           "tone": "primary"
         },
         {

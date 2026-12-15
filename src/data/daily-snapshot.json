@@ -1,27 +1,36 @@
 {
-  "generatedAt": "2026-12-14T01:00:04.708Z",
+  "generatedAt": "2026-12-15T01:00:03.943Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "label": "当日",
-    "weekday": "周一",
+    "weekday": "周二",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
     "spxChange": null,
     "btcChange": null,
-    "eventCount": 0,
-    "events": []
+    "eventCount": 1,
+    "events": [
+      {
+        "id": "ff-2026-12-15-ppi",
+        "category": "macro",
+        "shortTag": "美国 PPI",
+        "title": "美国生产者物价指数 PPI",
+        "timeDisplay": "2026/12/15 · ET 08:30 (北京 21:30)",
+        "summary": "Core PPI m/m（前值 0.3%，预期 0.2%），高影响美元宏观指标。"
+      }
+    ]
   },
   "yesterday": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "label": "前一日",
-    "weekday": "周日",
-    "usMarketStatus": "weekend",
-    "usMarketLabel": "周末休市",
+    "weekday": "周一",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
-    "spxChange": null,
-    "btcChange": "-0.1%",
+    "spxChange": "-1.2%",
+    "btcChange": "-3.9%",
     "eventCount": 0,
     "events": []
   }

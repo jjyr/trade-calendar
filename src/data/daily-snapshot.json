@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-17T01:00:03.458Z",
+  "generatedAt": "2026-12-18T01:00:03.433Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "label": "当日",
-    "weekday": "周四",
+    "weekday": "周五",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
     "spxChange": null,
     "btcChange": null,
-    "eventCount": 0,
-    "events": []
-  },
-  "yesterday": {
-    "date": "2026-12-16",
-    "label": "前一日",
-    "weekday": "周三",
-    "usMarketStatus": "open",
-    "usMarketLabel": "美股正常开盘",
-    "cryptoStatus": "24H 正常交易",
-    "spxChange": null,
-    "btcChange": "-0.6%",
     "eventCount": 1,
     "events": [
       {
-        "id": "ff-2026-12-16-retail",
+        "id": "exp-us-witching-2026-q4",
         "category": "macro",
-        "shortTag": "零售销售",
-        "title": "美国零售销售月率",
-        "timeDisplay": "2026/12/16 · ET 08:30 (北京 21:30)",
-        "summary": "Core Retail Sales m/m（前值 0.6%，预期 -0.1%），高影响美元宏观指标。"
+        "shortTag": "美股四巫日",
+        "title": "美股 2026 Q4 四巫日（季度期权期货交割）",
+        "timeDisplay": "2026/12/18 · ET 15:00-16:00 尾盘交割",
+        "summary": "美股股指期货、股指期权与个股期权同日到期交割，尾盘最后 1 小时成交量常放大 2-3 倍。"
       }
     ]
+  },
+  "yesterday": {
+    "date": "2026-12-17",
+    "label": "前一日",
+    "weekday": "周四",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
+    "cryptoStatus": "24H 正常交易",
+    "spxChange": "+3.2%",
+    "btcChange": "+1.8%",
+    "eventCount": 0,
+    "events": []
   }
 }

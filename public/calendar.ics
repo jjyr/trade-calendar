@@ -158,6 +158,34 @@ DESCRIPTION:第 120 届美国国会正式开幕
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:agent-2027-01-09-ustr-section301-expiry@calendar.jjylab.com
+DTSTAMP:20261218T010000Z
+DTSTART:20270110T045900Z
+DTEND:20270110T055900Z
+SUMMARY:[政策监管] 美国对华 301 关税豁免及海运暂停期到期
+DESCRIPTION:美国贸易代表办公室（USTR）对华 178 项 301 关税产品豁免（含光伏制造设备等）及海运港口费暂停期将于美东 1 月 9 日 23:59 到期，市场关注双方谈判进展与续延决定。\n美股：关注中概股、光伏新能源、航运物流及跨境供应链相关板块的政策落地与预期波动。\n加密：若中美关税摩擦升级引发风险资产承压或离岸汇率波动，留意 BTC 跟随美股期货的短线联动。\n来源：https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions
+URL:https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:美国对华 301 关税豁免及海运暂停期到期
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:agent-2027-01-18-genius-act-effective@calendar.jjylab.com
+DTSTAMP:20261218T010000Z
+DTSTART:20270118T050000Z
+DTEND:20270118T060000Z
+SUMMARY:[政策监管] 美国《GENIUS 法案》稳定币监管框架正式生效
+DESCRIPTION:美国联邦支付稳定币监管法案（GENIUS Act\, P.L. 119-27）及 OCC/FDIC 配套终版细则于 2027 年 1 月 18 日正式生效，确立稳定币牌照准入、1:1 储备与联邦监管边界。\n美股：关注 COIN、合规稳定币生态及传统托管银行板块在联邦监管落地后的估值重估。\n加密：合规稳定币明确排除证券/商品定性，留意主流稳定币发行商牌照申请、豁免过渡期与 DeFi 流动性迁移。\n来源：https://www.congress.gov/bill/119th-congress/senate-bill/1582
+URL:https://www.congress.gov/bill/119th-congress/senate-bill/1582
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:美国《GENIUS 法案》稳定币监管框架正式生效
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:nyse-2027-01-18@calendar.jjylab.com
 DTSTAMP:20261218T010000Z
 DTSTART;VALUE=DATE:20270118

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-20",
   "events": [
     {
       "id": "agent-2027-01-03-120th-congress",
@@ -17,6 +17,40 @@
       "cryptoNote": "加密：国会金融委员会转向强监管监督，留意针对 SEC/CFTC 加密政策与稳定币细则的听证风向。",
       "source": "agent",
       "sourceUrl": "https://www.congress.gov/"
+    },
+    {
+      "id": "agent-2027-01-09-ustr-section301-expiry",
+      "date": "2027-01-09",
+      "isoTime": "2027-01-10T04:59:00Z",
+      "category": "politics",
+      "shortTag": "301关税到期",
+      "mobileTag": "关税",
+      "title": "美国对华 301 关税豁免及海运暂停期到期",
+      "timeDisplay": "2027/01/09 · ET 23:59 (北京次日 12:59)",
+      "countdownHint": "中美贸易关税窗口 · 关注是否续延",
+      "priority": "high",
+      "summary": "美国贸易代表办公室（USTR）对华 178 项 301 关税产品豁免（含光伏制造设备等）及海运港口费暂停期将于美东 1 月 9 日 23:59 到期，市场关注双方谈判进展与续延决定。",
+      "usNote": "美股：关注中概股、光伏新能源、航运物流及跨境供应链相关板块的政策落地与预期波动。",
+      "cryptoNote": "加密：若中美关税摩擦升级引发风险资产承压或离岸汇率波动，留意 BTC 跟随美股期货的短线联动。",
+      "source": "agent",
+      "sourceUrl": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/tariff-actions"
+    },
+    {
+      "id": "agent-2027-01-18-genius-act-effective",
+      "date": "2027-01-18",
+      "isoTime": "2027-01-18T05:00:00Z",
+      "category": "politics",
+      "shortTag": "稳定币法生效",
+      "mobileTag": "稳定",
+      "title": "美国《GENIUS 法案》稳定币监管框架正式生效",
+      "timeDisplay": "2027/01/18 · ET 00:00 (北京 13:00)",
+      "countdownHint": "加密监管里程碑 · 留意合规动向",
+      "priority": "high",
+      "summary": "美国联邦支付稳定币监管法案（GENIUS Act, P.L. 119-27）及 OCC/FDIC 配套终版细则于 2027 年 1 月 18 日正式生效，确立稳定币牌照准入、1:1 储备与联邦监管边界。",
+      "usNote": "美股：关注 COIN、合规稳定币生态及传统托管银行板块在联邦监管落地后的估值重估。",
+      "cryptoNote": "加密：合规稳定币明确排除证券/商品定性，留意主流稳定币发行商牌照申请、豁免过渡期与 DeFi 流动性迁移。",
+      "source": "agent",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
     },
     {
       "id": "agent-2027-09-30-fy2028-budget",

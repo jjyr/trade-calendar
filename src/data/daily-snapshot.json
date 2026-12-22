@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T01:00:03.927Z",
+  "generatedAt": "2026-12-22T01:00:03.283Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "label": "当日",
-    "weekday": "周一",
+    "weekday": "周二",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
@@ -14,14 +14,14 @@
     "events": []
   },
   "yesterday": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "label": "前一日",
-    "weekday": "周日",
-    "usMarketStatus": "weekend",
-    "usMarketLabel": "周末休市",
+    "weekday": "周一",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
-    "spxChange": null,
-    "btcChange": "-1.3%",
+    "spxChange": "+0.7%",
+    "btcChange": "-3.0%",
     "eventCount": 0,
     "events": []
   }

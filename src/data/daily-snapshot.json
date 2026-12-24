@@ -1,28 +1,54 @@
 {
-  "generatedAt": "2026-12-22T01:00:03.283Z",
+  "generatedAt": "2026-12-24T01:00:04.016Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-22",
+    "date": "2026-12-24",
     "label": "当日",
-    "weekday": "周二",
-    "usMarketStatus": "open",
-    "usMarketLabel": "美股正常开盘",
-    "cryptoStatus": "24H 正常交易",
+    "weekday": "周四",
+    "usMarketStatus": "early-close",
+    "usMarketLabel": "美股提前收盘 (ET 13:00)",
+    "cryptoStatus": "24H 交易 · 假期低流动",
     "spxChange": null,
     "btcChange": null,
-    "eventCount": 0,
-    "events": []
+    "eventCount": 1,
+    "events": [
+      {
+        "id": "nyse-2026-12-24",
+        "category": "holiday_us",
+        "shortTag": "平安夜",
+        "title": "平安夜 · 美股提前收盘",
+        "timeDisplay": "2026/12/24 · ET 13:00 提前休市",
+        "summary": "美股交易时间缩短至半天，机构交易员陆续进入圣诞假期。"
+      }
+    ]
   },
   "yesterday": {
-    "date": "2026-12-21",
+    "date": "2026-12-23",
     "label": "前一日",
-    "weekday": "周一",
+    "weekday": "周三",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
-    "spxChange": "+0.7%",
-    "btcChange": "-3.0%",
-    "eventCount": 0,
-    "events": []
+    "spxChange": "+0.8%",
+    "btcChange": "-2.0%",
+    "eventCount": 2,
+    "events": [
+      {
+        "id": "ff-2026-12-23-gdp",
+        "category": "macro",
+        "shortTag": "美国 GDP",
+        "title": "美国季度 GDP 数据",
+        "timeDisplay": "2026/12/23 · ET 08:30 (北京 21:30)",
+        "summary": "Final GDP q/q（前值 4.3%，预期 4.3%），高影响美元宏观指标。"
+      },
+      {
+        "id": "ff-2026-12-23-pce",
+        "category": "macro",
+        "shortTag": "核心 PCE",
+        "title": "美国核心 PCE 物价指数",
+        "timeDisplay": "2026/12/23 · ET 08:30 (北京 21:30)",
+        "summary": "Core PCE Price Index m/m（前值 0.3%，预期 0.2%），高影响美元宏观指标。"
+      }
+    ]
   }
 }

@@ -1,15 +1,44 @@
 {
-  "generatedAt": "2026-12-24T01:00:04.016Z",
+  "generatedAt": "2026-12-25T01:00:03.646Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "label": "当日",
+    "weekday": "周五",
+    "usMarketStatus": "closed",
+    "usMarketLabel": "美股全天休市",
+    "cryptoStatus": "24H 交易 · 假期低流动",
+    "spxChange": null,
+    "btcChange": null,
+    "eventCount": 2,
+    "events": [
+      {
+        "id": "exp-crypto-quarterly-2026-q4",
+        "category": "macro",
+        "shortTag": "BTC季交割",
+        "title": "加密 2026 Q4 季度期权大交割",
+        "timeDisplay": "2026/12/25 · UTC 08:00 (北京 16:00)",
+        "summary": "BTC / ETH 季度期权集中到期交割（Deribit 等主流衍生品平台），名义持仓规模通常居全年高位。"
+      },
+      {
+        "id": "nyse-2026-12-25",
+        "category": "holiday_us",
+        "shortTag": "圣诞节",
+        "title": "圣诞节 · 美股全天休市",
+        "timeDisplay": "2026/12/25 · NYSE / NASDAQ 休市",
+        "summary": "欧美主流金融市场全面休市，传统机构资金暂停流入。"
+      }
+    ]
+  },
+  "yesterday": {
+    "date": "2026-12-24",
+    "label": "前一日",
     "weekday": "周四",
     "usMarketStatus": "early-close",
     "usMarketLabel": "美股提前收盘 (ET 13:00)",
     "cryptoStatus": "24H 交易 · 假期低流动",
-    "spxChange": null,
-    "btcChange": null,
+    "spxChange": "+0.7%",
+    "btcChange": "+4.6%",
     "eventCount": 1,
     "events": [
       {
@@ -19,35 +48,6 @@
         "title": "平安夜 · 美股提前收盘",
         "timeDisplay": "2026/12/24 · ET 13:00 提前休市",
         "summary": "美股交易时间缩短至半天，机构交易员陆续进入圣诞假期。"
-      }
-    ]
-  },
-  "yesterday": {
-    "date": "2026-12-23",
-    "label": "前一日",
-    "weekday": "周三",
-    "usMarketStatus": "open",
-    "usMarketLabel": "美股正常开盘",
-    "cryptoStatus": "24H 正常交易",
-    "spxChange": "+0.8%",
-    "btcChange": "-2.0%",
-    "eventCount": 2,
-    "events": [
-      {
-        "id": "ff-2026-12-23-gdp",
-        "category": "macro",
-        "shortTag": "美国 GDP",
-        "title": "美国季度 GDP 数据",
-        "timeDisplay": "2026/12/23 · ET 08:30 (北京 21:30)",
-        "summary": "Final GDP q/q（前值 4.3%，预期 4.3%），高影响美元宏观指标。"
-      },
-      {
-        "id": "ff-2026-12-23-pce",
-        "category": "macro",
-        "shortTag": "核心 PCE",
-        "title": "美国核心 PCE 物价指数",
-        "timeDisplay": "2026/12/23 · ET 08:30 (北京 21:30)",
-        "summary": "Core PCE Price Index m/m（前值 0.3%，预期 0.2%），高影响美元宏观指标。"
       }
     ]
   }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-27",
   "events": [
     {
       "id": "agent-2027-01-03-120th-congress",
@@ -51,6 +51,23 @@
       "cryptoNote": "加密：合规稳定币明确排除证券/商品定性，留意主流稳定币发行商牌照申请、豁免过渡期与 DeFi 流动性迁移。",
       "source": "agent",
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
+    },
+    {
+      "id": "agent-2027-01-25-ustr-section301-hearings",
+      "date": "2027-01-25",
+      "isoTime": "2027-01-25T15:00:00Z",
+      "category": "politics",
+      "shortTag": "301关税听证",
+      "mobileTag": "关税",
+      "title": "美国 USTR 14 国 301 关税拟议加征听证会",
+      "timeDisplay": "2027/01/25 · ET 10:00 (北京 23:00)",
+      "countdownHint": "关税范围与税率博弈窗口",
+      "priority": "high",
+      "summary": "美国贸易代表办公室（USTR）就针对中、欧、日、韩、印、越等 14 个经济体的结构性产能过剩 301 调查拟议加征 10%-35%+ 关税举行公开听证会，结果将直接影响后续终裁落地。",
+      "usNote": "美股：关注跨国制造业、半导体设备、消费电子供应链及中概与欧亚出口权重板块的关税风险重估。",
+      "cryptoNote": "加密：若听证会释放强硬关税信号推升通胀预期或引发美股避险情绪，留意 BTC 跟随风险资产的短线波动。",
+      "source": "agent",
+      "sourceUrl": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural"
     },
     {
       "id": "agent-2027-09-30-fy2028-budget",

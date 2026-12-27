@@ -237,6 +237,20 @@ DESCRIPTION:台积电 TSM 季度财报公布
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:agent-2027-01-25-ustr-section301-hearings@calendar.jjylab.com
+DTSTAMP:20261225T010000Z
+DTSTART:20270125T150000Z
+DTEND:20270125T160000Z
+SUMMARY:[政策监管] 美国 USTR 14 国 301 关税拟议加征听证会
+DESCRIPTION:美国贸易代表办公室（USTR）就针对中、欧、日、韩、印、越等 14 个经济体的结构性产能过剩 301 调查拟议加征 10%-35%+ 关税举行公开听证会，结果将直接影响后续终裁落地。\n美股：关注跨国制造业、半导体设备、消费电子供应链及中概与欧亚出口权重板块的关税风险重估。\n加密：若听证会释放强硬关税信号推升通胀预期或引发美股避险情绪，留意 BTC 跟随风险资产的短线波动。\n来源：https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural
+URL:https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:美国 USTR 14 国 301 关税拟议加征听证会
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:earn-2027-01-26-msft@calendar.jjylab.com
 DTSTAMP:20261225T010000Z
 DTSTART:20270126T210500Z

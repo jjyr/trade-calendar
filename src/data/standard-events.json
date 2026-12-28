@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-28",
   "historySeries": {
     "fomc": {
       "title": "历史议息日 24h 波动",
@@ -452,6 +452,23 @@
       "sourceUrl": "https://www.nyse.com/markets/hours-calendars"
     },
     {
+      "id": "ff-2026-12-30-other",
+      "date": "2026-12-30",
+      "isoTime": "2026-12-30T19:00:00.000Z",
+      "category": "macro",
+      "shortTag": "FOMC Meeti",
+      "mobileTag": "宏观",
+      "title": "美国 FOMC Meeting Minutes",
+      "timeDisplay": "2026/12/30 · ET 14:00 (北京次日 03:00)",
+      "countdownHint": "高权重宏观数据公布",
+      "priority": "normal",
+      "summary": "FOMC Meeting Minutes（前值 —，预期 —），高影响美元宏观指标。",
+      "usNote": "美股：数据公布瞬间股指期货与美债收益率易快速重定价。",
+      "cryptoNote": "加密：留意数据公布前后 15 分钟的流动性波动。",
+      "source": "forexfactory",
+      "sourceUrl": "https://www.forexfactory.com/calendar"
+    },
+    {
       "id": "cn-holiday-2027-01-01",
       "date": "2027-01-01",
       "isoTime": "2027-01-01T01:30:00Z",
@@ -482,6 +499,40 @@
       "cryptoNote": "加密：关注跨年资金费率变化与机构调仓动向。",
       "source": "official",
       "sourceUrl": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+      "id": "earn-2027-01-14-tsm",
+      "date": "2027-01-14",
+      "isoTime": "2027-01-14T21:05:00Z",
+      "category": "earnings",
+      "shortTag": "TSM 财报",
+      "mobileTag": "TSM",
+      "title": "台积电 TSM 季度财报公布",
+      "timeDisplay": "2027/01/14 · 美股盘前/盘后财报",
+      "countdownHint": "美股权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "全球半导体代工与硬件周期风向标，毛利率与资本开支指引牵动费城半导体指数。",
+      "usNote": "美股：关注财报电话会指引对纳斯达克与同板块龙头的外溢效应。",
+      "cryptoNote": "加密：该标的与风险偏好 / AI 叙事 / BTC 代理情绪高度联动，注意盘后波动。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "$4.54",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "$5.07",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "美股权重",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/NYSE-TSM/financials-earnings/"
     },
     {
       "id": "nyse-2027-01-18",
@@ -611,7 +662,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$3.18",
+          "value": "$3.17",
           "tone": "primary"
         },
         {
@@ -645,7 +696,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$8.38",
+          "value": "$8.39",
           "tone": "primary"
         },
         {
@@ -829,7 +880,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$2.05",
+          "value": "$2.08",
           "tone": "primary"
         },
         {
@@ -1026,6 +1077,40 @@
       "sourceUrl": "https://www.tradingview.com/symbols/NASDAQ-JD/financials-earnings/"
     },
     {
+      "id": "earn-2027-03-17-0700-hk",
+      "date": "2027-03-17",
+      "isoTime": "2027-03-17T09:00:00Z",
+      "category": "earnings",
+      "shortTag": "腾讯财报",
+      "mobileTag": "腾讯",
+      "title": "腾讯控股 季度财报公布",
+      "timeDisplay": "2027/03/17 · 港股盘后预计公布",
+      "countdownHint": "中概权重 · 留意业绩指引",
+      "priority": "high",
+      "summary": "港股恒生科技权重核心，游戏、视频号广告与 AI 投入牵动中概整体风险偏好。",
+      "usNote": "港美股：关注中概互联 ETF（KWEB）与恒生科技板块联动。",
+      "cryptoNote": "加密：大盘风险偏好若因财报大幅波动，留意 BTC 与纳指短线相关性。",
+      "metrics": [
+        {
+          "label": "上季 EPS",
+          "value": "HK$1.08",
+          "tone": "neutral"
+        },
+        {
+          "label": "预期 EPS",
+          "value": "HK$0.94",
+          "tone": "primary"
+        },
+        {
+          "label": "所属市场",
+          "value": "中概/港股",
+          "tone": "error"
+        }
+      ],
+      "source": "tradingview",
+      "sourceUrl": "https://www.tradingview.com/symbols/HKEX-700/financials-earnings/"
+    },
+    {
       "id": "fomc-2027-03-17",
       "date": "2027-03-17",
       "isoTime": "2027-03-17T18:00:00Z",
@@ -1120,7 +1205,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$3.23",
+          "value": "$3.24",
           "tone": "primary"
         },
         {
@@ -1222,7 +1307,7 @@
         },
         {
           "label": "预期 EPS",
-          "value": "$2.24",
+          "value": "$2.25",
           "tone": "primary"
         },
         {

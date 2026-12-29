@@ -1,5 +1,5 @@
 {
-  "lastStandardSyncDate": "2026-12-28",
+  "lastStandardSyncDate": "2026-12-29",
   "lastFomcSyncMonth": "2026-12",
   "lastAgentWeeklySyncWeek": null,
   "lastAgentDailySyncDate": null,
@@ -16,9 +16,10 @@
     "2026-12-21",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
-  "lastFFSyncAt": "2026-12-28T01:00:02.611Z",
+  "lastFFSyncAt": "2026-12-29T01:00:02.561Z",
   "lastEarningsSyncWeek": "2026-W53",
   "lastRulesSyncQuarter": "2026-Q4"
 }

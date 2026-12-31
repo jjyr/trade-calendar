@@ -1,15 +1,27 @@
 {
-  "generatedAt": "2026-12-30T01:00:03.722Z",
+  "generatedAt": "2026-12-31T01:00:03.735Z",
   "timezone": "Asia/Shanghai",
   "today": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "label": "当日",
-    "weekday": "周三",
+    "weekday": "周四",
     "usMarketStatus": "open",
     "usMarketLabel": "美股正常开盘",
     "cryptoStatus": "24H 正常交易",
     "spxChange": null,
     "btcChange": null,
+    "eventCount": 0,
+    "events": []
+  },
+  "yesterday": {
+    "date": "2026-12-30",
+    "label": "前一日",
+    "weekday": "周三",
+    "usMarketStatus": "open",
+    "usMarketLabel": "美股正常开盘",
+    "cryptoStatus": "24H 正常交易",
+    "spxChange": "-0.8%",
+    "btcChange": "+4.0%",
     "eventCount": 1,
     "events": [
       {
@@ -21,17 +33,5 @@
         "summary": "FOMC Meeting Minutes（前值 —，预期 —），高影响美元宏观指标。"
       }
     ]
-  },
-  "yesterday": {
-    "date": "2026-12-29",
-    "label": "前一日",
-    "weekday": "周二",
-    "usMarketStatus": "open",
-    "usMarketLabel": "美股正常开盘",
-    "cryptoStatus": "24H 正常交易",
-    "spxChange": "-0.3%",
-    "btcChange": "-1.9%",
-    "eventCount": 0,
-    "events": []
   }
 }
